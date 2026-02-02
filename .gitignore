@@ -1,0 +1,27 @@
+#####################################################
+# Als je hier iets aan wilt aanpassen of toevoegen  #
+# Laat dit dan weten aan noah.daniels@uantwerpen.be #
+#####################################################
+
+# python cache
+__pycache__
+.pytest_cache
+
+# IDE
+.idea
+.vscode
+
+# virtual env
+env
+venv
+.env
+.venv
+
+# docs
+/doxygen/html/
+/doxygen/latex/
+
+# misc
+**/*.xlsx
+**/*.pptx
+.DS_Store
