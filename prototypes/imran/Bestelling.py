@@ -17,7 +17,6 @@ class Bestelling:
         self.gebruikers_id = gebruikers_id
         self.timestamp = timestamp
         self.chocolademelk_id = chocolademelk_id
-
         self.afgehaald = False
 
     def markeer_afgehaald(self):

@@ -2,6 +2,8 @@
 # Bevat informatie over een gebruiker van het systeem
 # Zoeksleutel: e-mailadres
 
+from Bestelling import Bestelling
+
 class Gebruiker:
     def __init__(self, id, voornaam, achternaam, email):
         """
@@ -30,4 +32,12 @@ class Gebruiker:
         :postconditie: Er is een nieuwe bestelling aangemaakt voor deze gebruiker
         """
         print(f"Gebruiker {self.voornaam} bestelt chocolademelk {chocolademelk.id} op tijdstip {tijdstip}")
-        return None
+
+        # Maak een echte bestelling aan!
+        bestelling = Bestelling(
+            id=hash(f"{self.id}{chocolademelk.id}{tijdstip}"),  # Simpele unieke ID
+            gebruikers_id=self.id,
+            timestamp=str(tijdstip),
+            chocolademelk_id=chocolademelk.id
+        )
+        return bestelling
