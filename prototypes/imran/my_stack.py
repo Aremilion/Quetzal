@@ -77,7 +77,7 @@ class MyStack:
         else:
             return [self.top.data, True]
 
-    def save(self):
+    def __save(self):
         """
         Saves the stack as a list with top element last (LIFO order)
         :post: Original stack remains unchanged
@@ -98,7 +98,7 @@ class MyStack:
             return False
         return l
 
-    def load(self, data):
+    def __load(self, data):
         """
         Loads data into the stack, replacing current contents
         :param data: List of elements to load (first element will be at bottom)
@@ -108,7 +108,7 @@ class MyStack:
         for d in data:
             self.push(d)
 
-    def clear(self):
+    def __clear(self):
         """
         Empties the stack by repeatedly popping elements
         :post: isEmpty() returns True
@@ -121,7 +121,7 @@ class MyStack:
             return False
         return True
 
-    def getSize(self):
+    def __getSize(self):
         """
         Returns the size of the stack
         :return:

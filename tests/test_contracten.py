@@ -13,7 +13,7 @@ FILES = {
     "two_three_four_tree.py": ("TwoThreeFourTree", "tree"),
     "two_three_tree.py": ("TwoThreeTree", "tree"),
 }
-REQUIRED_FILES = {"bst.py", "my_queue.py", "my_stack.py"}
+REQUIRED_FILES = {"bst.py", "my_stack.py", "my_queue.py"}
 ADVANCED_FILES = {"hashmap.py", "heap.py", "red_black_tree.py", "two_three_four_tree.py", "two_three_tree.py"}
 
 

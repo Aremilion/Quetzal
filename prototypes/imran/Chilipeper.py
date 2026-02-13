@@ -2,7 +2,9 @@
 # Bevat informatie over een chilipeper toevoeging
 # Zoeksleutel: id
 
-class Chilipeper:
+from Topping import Topping
+
+class Chilipeper(Topping):
     def __init__(self, id, vervaldatum):
         """
         Initialiseer een nieuwe chilipeper portie
@@ -11,7 +13,4 @@ class Chilipeper:
         :param vervaldatum: Vervaldatum van het product
         :postconditie: Een nieuwe chilipeper portie is aangemaakt met prijs 0.25 EUR
         """
-        self.id = id
-        self.vervaldatum = vervaldatum
-
-        self.prijs = 0.25
+        super().__init__(id, vervaldatum, 0.25)

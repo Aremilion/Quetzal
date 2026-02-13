@@ -20,7 +20,6 @@ class Werknemer:
         self.achternaam = achternaam
         self.max_workload = workload
 
-        # Niet via parameters - runtime status
         self.resterend_werk = 0  # Resterende credits voor huidige bestelling
         self.huidige_bestelling = None  # Bestelling waar momenteel aan gewerkt wordt
         self.bezig = False  # Of de werknemer bezig is

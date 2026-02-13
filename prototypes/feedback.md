@@ -6,11 +6,11 @@
 2. Plaats het bestand in de map `prototypes/s0xxxxxx` of `prototypes/naam` van de student die je evalueert.
 3. Vul het formulier in en commit je wijzigingen.
 
-## Groep:
+## Groep: 10
 
-## Naam:
+## Naam: Imran El Afi
 
-## Feedback op de oplossing van:
+## Feedback op de oplossing van: Daniel Yasman
 
 ## Deel A: STELLINGEN
 
@@ -19,7 +19,7 @@ Feedbackformulieren waarin geen toelichtingen gegeven worden, helpen je medestud
 en worden als niet afgegeven beschouwd. Spendeer hier maximum 15 min aan.
 
 **1. Het voorgestelde design laat toe de implementatie vlot te gebruiken, m.a.w. je kan vlot aan de slag met de code.**  
-[ ] Volledig akkoord  
+[*] Volledig akkoord  
 [ ] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
@@ -28,14 +28,14 @@ en worden als niet afgegeven beschouwd. Spendeer hier maximum 15 min aan.
 
 **2. Het design is modulair (aparte eenheden/bestanden/...), de modules hebben duidelijke contracten.**  
 [ ] Volledig akkoord  
-[ ] Akkoord  
+[*] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
 [ ] Helemaal niet akkoord  
 **Toelichting:**
 
 **3. In het design wordt gesproken over WAT, niet HOE (geen verwijzingen naar implementatie).**  
-[ ] Volledig akkoord  
+[*] Volledig akkoord  
 [ ] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
@@ -45,14 +45,14 @@ en worden als niet afgegeven beschouwd. Spendeer hier maximum 15 min aan.
 **4. Duidelijke naamkeuze (van variabelen, constanten, functies, …).**  
 [ ] Volledig akkoord  
 [ ] Akkoord  
-[ ] Neutraal  
+[*] Neutraal  
 [ ] Niet akkoord  
 [ ] Helemaal niet akkoord  
 **Toelichting:**
 
 **5. Zijn er methodes voorzien om makkelijk van ADT te wisselen? (bv. wisselen van 2-3-boom naar een hashmap).**  
 [ ] Volledig akkoord  
-[ ] Akkoord  
+[*] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
 [ ] Helemaal niet akkoord  
@@ -60,7 +60,7 @@ en worden als niet afgegeven beschouwd. Spendeer hier maximum 15 min aan.
 
 **6. Er is object-georiënteerd gewerkt.**  
 [ ] Volledig akkoord  
-[ ] Akkoord  
+[*] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
 [ ] Helemaal niet akkoord  
@@ -68,7 +68,7 @@ en worden als niet afgegeven beschouwd. Spendeer hier maximum 15 min aan.
 
 **7. Deze oplossing komt in aanmerking als voorbeeld voor de andere studenten.**  
 [ ] Volledig akkoord  
-[ ] Akkoord  
+[*] Akkoord  
 [ ] Neutraal  
 [ ] Niet akkoord  
 [ ] Helemaal niet akkoord  

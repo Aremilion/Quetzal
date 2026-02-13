@@ -93,7 +93,7 @@ class MyQueue:
             return [None, False]
         return [self.front.data, True]
 
-    def save(self):
+    def __save(self):
         """
         Returns queue contents as a list (front last)
         :return: list of all elements in queue
@@ -114,7 +114,7 @@ class MyQueue:
             index -= 1
         return l
 
-    def load(self, data):
+    def __load(self, data):
         """
         Replaces queue contents with given data
         :param data: Iterable to load (front will be data[-1])
@@ -129,7 +129,7 @@ class MyQueue:
             self.enqueue(data[index])
             index -= 1
 
-    def clear(self):
+    def __clear(self):
         """
         Empties the queue
         :post: isEmpty() returns True

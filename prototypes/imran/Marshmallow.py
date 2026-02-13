@@ -2,8 +2,10 @@
 # Bevat informatie over een marshmallow toevoeging
 # Zoeksleutel: id
 
-class Marshmallow:
-    def __init__(self, id, vervaldatum):
+from Topping import Topping
+
+class Marshmallow(Topping):
+    def __init__(self, id, vervaldatum, prijs):
         """
         Initialiseer een nieuwe marshmallow portie
 
@@ -11,7 +13,4 @@ class Marshmallow:
         :param vervaldatum: Vervaldatum van het product
         :postconditie: Een nieuwe marshmallow portie is aangemaakt met prijs 0.75 EUR
         """
-        self.id = id
-        self.vervaldatum = vervaldatum
-
-        self.prijs = 0.75
+        super().__init__(id, vervaldatum, 0.75)

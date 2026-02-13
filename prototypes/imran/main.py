@@ -6,10 +6,10 @@ Implementatie met print statements zoals gevraagd
 
 from Bestelling import Bestelling
 from Werknemer import Werknemer
-from Toi.DoublyLinkedChain import LinkedChain
-from Toi.MyStack import MyStack
-from Toi.MyQueue import MyQueue
-from Toi.bst import BST, createTreeItem
+from prototypes.imran.DoublyLinkedChain import LinkedChain
+from prototypes.imran.my_stack import MyStack
+from prototypes.imran.my_queue import MyQueue
+from prototypes.imran.bst import BST, createTreeItem
 
 # 1. Maak een werknemer A met een workload van 10 credits en plaats die in de ketting.
 werknemerA = Werknemer("A", "Werknemer", "A", 10)
@@ -128,17 +128,16 @@ Met gebruikers, chocolademelk, toevoegingen en stock
 Implementatie met print statements zoals gevraagd
 """
 
-from Bestelling import Bestelling
 from Werknemer import Werknemer
 from Gebruiker import Gebruiker
 from Chocolademelk import Chocolademelk
 from Chocoladeshot import Chocoladeshot
 from Honing import Honing
 from Stocks import Stock
-from Toi.DoublyLinkedChain import LinkedChain
-from Toi.MyStack import MyStack
-from Toi.MyQueue import MyQueue
-from Toi.bst import BST, createTreeItem
+from prototypes.imran.DoublyLinkedChain import LinkedChain
+from prototypes.imran.my_stack import MyStack
+from prototypes.imran.my_queue import MyQueue
+from prototypes.imran.bst import BST, createTreeItem
 
 # Initialize system
 ketting_gebruikers = LinkedChain()
@@ -150,7 +149,6 @@ stock = Stock()
 
 # 1. Maak een gebruiker Els en plaats die in de ketting van alle gebruikers.
 els = Gebruiker(1, "Els", "Janssens", "els@example.com")
-ketting_gebruikers.insert(1, els)
 print("1. Maak een gebruiker Els en plaats die in de ketting van alle gebruikers.")
 
 # 2. Maak een gebruiker Tom en plaats die in de ketting van alle gebruikers.

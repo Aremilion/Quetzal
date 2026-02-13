@@ -33,7 +33,7 @@ class BST:
         return [None, False]
 
 
-    def getNodeAt(self, key):
+    def __getNodeAt(self, key):
         if self.isEmpty():
             return [None, False]
         current = self.root
@@ -55,10 +55,10 @@ class BST:
         if not self.isEmpty():
             self.root.inorder(flag)
 
-    def save(self):
+    def __save(self):
         return self.root.save()
 
-    def load(self, tree):
+    def __load(self, tree):
         root = tree.get('root')
         if root:
             self.root = Node(tree['root'], tree['root'])
@@ -193,15 +193,3 @@ class Node:
 def createTreeItem(key,data):
     node = Node(key, data)
     return node
-
-
-if __name__ == "__main__":
-    t = BST()
-    t.load({'root': 120, 'children': [{'root': 50, 'children': [{'root': 20}, None]}, {'root': 200, 'children': [None, {'root': 210}]}]})
-    t.searchTreeInsert(createTreeItem(110,110))
-    t.searchTreeInsert(createTreeItem(150,150))
-    t.searchTreeDelete(210)
-    t.searchTreeDelete(120)
-    print(t.save())
-
-    # {'root': 150, 'children': [{'root': 50, 'children': [{'root': 20}, {'root': 110}]}, {'root': 200}]}
