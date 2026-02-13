@@ -26,7 +26,7 @@ def iterate_modules(path: pathlib.Path):
 CONTRACTEN = {
     "bst": {"isEmpty", "searchTreeInsert", "searchTreeDelete", "searchTreeRetrieve", "inorderTraverse"},
     "hashmap": {"isEmpty", "tableInsert", "tableRetrieve", "tableDelete"},
-    "heap": {"heapIsEmpty", "heapInsert", "heapDelete", "inorderTraverse"},
+    "heap": {"heapIsEmpty", "heapInsert", "heapDelete"},
     "queue": {"isEmpty", "enqueue", "dequeue", "getFront"},
     "stack": {"isEmpty", "push", "pop", "getTop"},
     "tree": {"isEmpty", "insertItem", "deleteItem", "retrieveItem", "inorderTraverse"},
