@@ -106,13 +106,13 @@ class TwoThreeTree:
         deleted = False
 
         # zoek het kleinste item in een subtree (nodig voor inorder successor)
-        def min_item(node):
+        def __min_item(node):
             while not node.isLeaf():
                 node = node.children[0]
             return node.items[0]
 
         # los een lege node op na delete (underflow)
-        def fix_underflow(parent, idx):
+        def __fix_underflow(parent, idx):
             child = parent.children[idx]
             left = parent.children[idx - 1] if idx > 0 else None  # broertje if bestaat
             right = parent.children[idx + 1] if idx + 1 < len(parent.children) else None
@@ -156,7 +156,7 @@ class TwoThreeTree:
                 return
 
         # recursieve delete-functie
-        def delete_rec(node, key):
+        def __delete_rec(node, key):
             nonlocal deleted
             # zoek key in huidige node
             for i, it in enumerate(node.items): # enumerate is zoals de .items() bij dicts
@@ -166,11 +166,11 @@ class TwoThreeTree:
                         node.items.pop(i)
                         return
                     # niet-blad -> vervang door successor
-                    succ = min_item(node.children[i + 1])
+                    succ = __min_item(node.children[i + 1])
                     node.items[i] = succ # zet succ op nieuwe plek
-                    delete_rec(node.children[i + 1], self.getKey(succ)) # delete oude succ
+                    __delete_rec(node.children[i + 1], self.getKey(succ)) # delete oude succ
                     if len(node.children[i + 1].items) == 0: # check of oude succ nu leeg is
-                        fix_underflow(node, i + 1)
+                        __fix_underflow(node, i + 1)
                     return
 
             # key niet in huidige node -> bepaal welk kind key bevat
@@ -183,11 +183,11 @@ class TwoThreeTree:
             else:
                 idx = 2
 
-            delete_rec(node.children[idx], key) # ga dat kind del
+            __delete_rec(node.children[idx], key) # ga dat kind del
             if len(node.children[idx].items) == 0:
-                fix_underflow(node, idx)
+                __fix_underflow(node, idx)
 
-        delete_rec(self.root, key)
+        __delete_rec(self.root, key)
 
         # root kan leeg worden -> vervang door enige kind
         if self.root and len(self.root.items) == 0:
@@ -197,40 +197,18 @@ class TwoThreeTree:
 
     # inorder traverse: links - item - rechts
     def inorderTraverse(self, visit):
-        def rec(node):
+        def __rec(node):
             if node is None:
                 return
             if node.isLeaf():
                 for it in node.items:
                     visit(it["value"])
                 return
-            rec(node.children[0])
+            __rec(node.children[0])
             visit(node.items[0]["value"])
-            rec(node.children[1])
+            __rec(node.children[1])
             if len(node.items) == 2:
                 visit(node.items[1]["value"])
-                rec(node.children[2])
-        rec(self.root)
+                __rec(node.children[2])
+        __rec(self.root)
 
-    # sla boom op als geneste dict
-    def save(self):
-        def rec(node):
-            if node is None:
-                return None
-            out = {"root": [self.getKey(it) for it in node.items]} # vr alle nodes
-            if not node.isLeaf():
-                out["children"] = [rec(c) for c in node.children] # enkel asje kids hebt
-            return out
-        return rec(self.root)
-
-    # laad boom van geneste dict
-    def load(self, data):
-        def rec(d):
-            if d is None:
-                return None
-            node = Node23([createTreeItem(k, k) for k in d["root"]]) # maak van dict terug nodes
-            if "children" in d:
-                node.children = [rec(c) for c in d["children"]] # om te weten wat kids zijn en wat andere nodes zijn
-            return node
-        self.root = rec(data) # doe dat vr elke node startend bij de root => je hebt terug de boom
-        return True

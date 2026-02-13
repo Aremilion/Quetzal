@@ -97,21 +97,4 @@ class LinkedChain:
         self.size -= 1
         return True
 
-    def save(self):
-        result = []
-        if self.isEmpty():
-            return result
 
-        current = self.head
-        for _ in range(self.size):
-            result.append(current.value)
-            current = current.next
-
-        return result
-
-    def load(self, lst):
-        self.head = None
-        self.tail = None
-        self.size = 0
-        for value in lst:
-            self.insert(self.size + 1, value)

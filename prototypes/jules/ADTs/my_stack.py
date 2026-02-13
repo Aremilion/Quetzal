@@ -46,11 +46,3 @@ class MyStack:
         if self.isEmpty():
             return (None, False)
         return (self.arr[self.size - 1], True)  #geef boveste pannekoek
-
-    def save(self):
-        return self.arr[:self.size]
-
-    def load(self, lst):
-        self.arr = lst[:]
-        self.size = len(lst)
-        self.max_size = len(lst)

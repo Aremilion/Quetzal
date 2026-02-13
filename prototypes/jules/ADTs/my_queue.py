@@ -47,11 +47,4 @@ class MyQueue:
             return (None,False)
         return (self.arr[-1],True)  #pelk -1 is vooraan de queue
 
-    def save(self):
-        return self.arr[:]
-
-    def load(self,lst):
-        self.arr=lst[:]
-        self.size=len(lst)
-        self.max_size=len(lst)
 

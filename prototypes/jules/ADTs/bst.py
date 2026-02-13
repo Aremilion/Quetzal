@@ -54,7 +54,7 @@ class BST:
                     return True
                 currentNode=currentNode.right
 
-    def searchTreeRetrieve(tree,key):
+    def searchTreeRetrieve(tree, key):
         currentNode=tree.root
         while currentNode is not None: #zolang we in de boom zitten
             if key==currentNode.element.key:
@@ -65,7 +65,7 @@ class BST:
                 currentNode=currentNode.right
         return (None,False)
 
-    def findMinimumNode(tree,node):
+    def __findMinimumNode(tree, node):
         while node.left is not None: #zoalng er een linker node bestaat-> er is een kleiner element
             node=node.left
         return node
@@ -82,50 +82,28 @@ class BST:
                 return node.right
             if node.right is None:
                 return node.left
-            replacement=tree.findMinimumNode(node.right) #geef de successor
+            replacement=tree.__findMinimumNode(node.right) #geef de successor
             node.element=replacement.element
             node.right=tree.deleteNode(node.right,replacement.element.key) #delete de oude plek van de successor
         return node
 
-    def searchTreeDelete(tree,key):
-        exists=tree.searchTreeRetrieve(key)[1]
+    def __searchTreeDelete(tree, key):
+        exists=tree.__searchTreeRetrieve(key)[1]
         if not exists:
             return False
         tree.root=tree.deleteNode(tree.root,key) #vw de hele boom
         return True
 
     def inorderTraverse(tree,visit): #links-midden-rechts
-        def traverse(node):
+        def __traverse(node):
             if node is None:
                 return
-            traverse(node.left) #ga nr links zoalng het er is
+            __traverse(node.left) #ga nr links zoalng het er is
             visit(node.element.value) #dan midden
-            traverse(node.right) #dan rechts
-        traverse(tree.root)  #nu heb je alles van klein nr groot
+            __traverse(node.right) #dan rechts
+        __traverse(tree.root)  #nu heb je alles van klein nr groot
 
-    def save(tree):  #de dubbele def geeft makkelijke recursie
-        def convert(node):
-            if node is None:
-                return None
-            result={'root':node.element.key} #start met root(de huidige knoop) natuurlijk
-            left=convert(node.left) #doe dan alles vr het linker kind(van die knoop)
-            right=convert(node.right) #dan alles vr het rechterkind
-            if left is not None or right is not None:
-                result['children']=[left,right]  #voeg kinderen toe als zij ze hebben(anders None)
-            return result
-        return convert(tree.root)
 
-    def load(tree,data):
-        def rebuild(d):
-            if d is None:
-                return None
-            itemObj=TreeItem(d['root'],d['root']) #2 lijsten,links en rechts
-            node=Node(itemObj)
-            if 'children' in d:
-                node.left=rebuild(d['children'][0]) #vul linker lijst
-                node.right=rebuild(d['children'][1])
-            return node
-        tree.root=rebuild(data)
 
 def createTreeItem(key,value):
     return TreeItem(key,value)
