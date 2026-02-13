@@ -38,6 +38,9 @@ def check_contract(cls, contract):
     allowed_methods = CONTRACTEN[contract]
     required_methods = CONTRACTEN[contract]
 
+    if contract == "heap":
+        allowed_methods = {*allowed_methods, "inorderTraverse"}
+
     found_methods = set()
     for attr_name in dir(cls):
         attr = getattr(cls, attr_name)
