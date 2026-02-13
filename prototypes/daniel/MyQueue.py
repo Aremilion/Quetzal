@@ -20,11 +20,3 @@ class MyQueue:
         self.data.insert(0,item)
         return (True)
 
-    def save(self):
-        return self.data.copy()
-
-    def load(self, data):
-        if (data, list):
-            self.data = data.copy()
-            return (True)
-        return (False)

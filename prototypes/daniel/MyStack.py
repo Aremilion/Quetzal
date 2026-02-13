@@ -20,11 +20,3 @@ class MyStack:
         self.data.append(item)
         return (True)
 
-    def save(self):
-        return self.data.copy()
-
-    def load(self, data):
-        if (data, list):
-            self.data = data.copy()
-            return (True)
-        return (False)
