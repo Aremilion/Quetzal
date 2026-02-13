@@ -16,7 +16,7 @@ class gebruiker:
         self.email = e_mail
         self.zoeksleutel = id
 
-    def bestel(self, chocolademelk):
+    def __bestel(self, chocolademelk):
         """
         Plaats een bestelling voor een gegeven chocolademelk
 

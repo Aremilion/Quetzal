@@ -18,7 +18,7 @@ class Bestelling:
         self.veld = veld
         self.zoeksleutel = id
 
-    def b_afgewerkt(self):
+    def __b_afgewerkt(self):
         """
         b_afgewerkt
         :return: None

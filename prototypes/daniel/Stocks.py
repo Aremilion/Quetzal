@@ -9,7 +9,7 @@ class Stocks:
         self.product_type = product_type
         self.items = []
 
-    def voeg_toe(self, item):
+    def __voeg_toe(self, item):
         """
         Voeg een item toe aan de stock.
 
@@ -20,7 +20,7 @@ class Stocks:
         print("Item is toegevoegd aan stock")
         self.items.append(item)
 
-    def neem_uit_stock(self):
+    def __neem_uit_stock(self):
         """
         Neem één item uit stock
 

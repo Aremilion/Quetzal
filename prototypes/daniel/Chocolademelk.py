@@ -12,7 +12,7 @@ class Chocolademelk:
         self.zoeksleutel = id
         self.toevoegingen = []
 
-    def voeg_toe(self, toevoeging):
+    def __voeg_toe(self, toevoeging):
         """
         voeg_toe
         :param toevoeging: Honing, chilipeper...
@@ -24,7 +24,7 @@ class Chocolademelk:
         self.toevoegingen.append(toevoeging)
         print("Er is iets toegevoegd in de chocolademelk")
 
-    def workload(self):
+    def __workload(self):
         """
                Workload: 5 credits per chocolademelk + 1 per toevoeging.
 
@@ -36,7 +36,7 @@ class Chocolademelk:
         return 5 + len(self.toevoegingen)
 
 
-    def prijs(self):
+    def __prijs(self):
         """
                 Bereken prijs op basis van basisprijs + toevoegingen.
 
