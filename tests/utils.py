@@ -1,5 +1,7 @@
 import functools
+import hashlib
 import pathlib
+import re
 
 
 def add_message(message: str):
@@ -23,44 +25,5 @@ def iterate_modules(path: pathlib.Path):
         yield sub_module
 
 
-CONTRACTEN = {
-    "bst": {"isEmpty", "searchTreeInsert", "searchTreeDelete", "searchTreeRetrieve", "inorderTraverse"},
-    "hashmap": {"isEmpty", "tableInsert", "tableRetrieve", "tableDelete"},
-    "heap": {"heapIsEmpty", "heapInsert", "heapDelete"},
-    "queue": {"isEmpty", "enqueue", "dequeue", "getFront"},
-    "stack": {"isEmpty", "push", "pop", "getTop"},
-    "tree": {"isEmpty", "insertItem", "deleteItem", "retrieveItem", "inorderTraverse"},
-    "table": {"tableIsEmpty", "tableLength", "tableInsert", "tableDelete", "tableRetrieve", "traverseTable"},
-}
-
-
-def check_contract(cls, contract):
-    allowed_methods = CONTRACTEN[contract]
-    required_methods = CONTRACTEN[contract]
-
-    if contract == "heap":
-        allowed_methods = {*allowed_methods, "inorderTraverse"}
-
-    found_methods = set()
-    for attr_name in dir(cls):
-        attr = getattr(cls, attr_name)
-
-        # skip variables
-        if not callable(attr):
-            continue
-
-        # skip private methods
-        if attr_name.startswith("__") or attr_name.startswith("_"):
-            continue
-
-        # skip allowed methods
-        if attr_name in allowed_methods:
-            found_methods.add(attr_name)
-            continue
-
-        raise RuntimeError(f"Onbekende methode `{attr_name}` gevonden in {cls.__module__}.{cls.__name__}.")
-
-    # check missing
-    missing_methods = required_methods - found_methods
-    if len(missing_methods) > 0:
-        raise RuntimeError(f"Methode {missing_methods} ontbreekt in {cls.__module__}.{cls.__name__}.")
+def hash_output(output: str):
+    return hashlib.sha256(re.sub(r"\s+", "", output).encode("utf-8")).hexdigest()

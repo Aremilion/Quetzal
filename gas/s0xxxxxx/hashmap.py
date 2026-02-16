@@ -1,14 +1,20 @@
 class Hashmap:
-    def isEmpty(self):
+    def tableIsEmpty(self):
+        pass
+
+    def tableLength(self):
         pass
 
     def tableInsert(self, newItem):
         pass
 
+    def tableDelete(self, searchKey):
+        pass
+
     def tableRetrieve(self, searchKey):
         pass
 
-    def tableDelete(self, searchKey):
+    def traverseTable(self, visit):
         pass
 
     def __interneMethode(self):

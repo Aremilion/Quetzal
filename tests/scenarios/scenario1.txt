@@ -1,0 +1,14 @@
+# Scenario: scenario1.txt
+# Modeloplossing: scenario1.model.html
+
+shot melk 10 2030 5 1
+honing 10 2030 5 1
+gebruiker John Doe john@doe.com
+werknemer Jane Doe 5
+
+start 3
+
+# bestelling met twee ingrediënten op 16/02/2026 om 13u05
+1 bestel john@doe.com melk honing 2026 2 16 13 5
+
+3 stock shot melk 4 2030 5 1

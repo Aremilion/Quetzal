@@ -1,23 +1,60 @@
 import importlib
 import pathlib
-from tests.utils import add_message, check_contract, iterate_modules
+from tests.utils import add_message, iterate_modules
 
 
 FILES = {
-    "bst.py": ("BST", "bst"),
-    "my_queue.py": ("MyQueue", "queue"),
-    "my_stack.py": ("MyStack", "stack"),
-    "hashmap.py": ("Hashmap", "hashmap"),
-    "heap.py": ("Heap", "heap"),
-    "red_black_tree.py": ("RedBlackTree", "tree"),
-    "two_three_four_tree.py": ("TwoThreeFourTree", "tree"),
-    "two_three_tree.py": ("TwoThreeTree", "tree"),
+    "bst.py": [("BST", "bst"), ("BSTTable", "table")],
+    "my_queue.py": [("MyQueue", "queue")],
+    "my_stack.py": [("MyStack", "stack")],
+    "hashmap.py": [("Hashmap", "table")],
+    "heap.py": [("Heap", "heap"), ("HeapQueue", "queue")],
+    "red_black_tree.py": [("RedBlackTree", "tree"), ("RedBlackTreeTable", "table")],
+    "two_three_four_tree.py": [("TwoThreeFourTree", "tree"), ("TwoThreeFourTreeTable", "table")],
+    "two_three_tree.py": [("TwoThreeTree", "tree"), ("TwoThreeTreeTable", "table")],
 }
-REQUIRED_FILES = {"bst.py", "my_stack.py", "my_queue.py"}
+REQUIRED_FILES = {"bst.py", "my_queue.py", "my_stack.py"}
 ADVANCED_FILES = {"hashmap.py", "heap.py", "red_black_tree.py", "two_three_four_tree.py", "two_three_tree.py"}
+CONTRACTEN = {
+    "bst": ({"isEmpty", "searchTreeInsert", "searchTreeDelete", "searchTreeRetrieve", "inorderTraverse"}, {}),
+    "heap": ({"heapIsEmpty", "heapInsert", "heapDelete"}, {"inorderTraverse"}),
+    "queue": ({"isEmpty", "enqueue", "dequeue", "getFront"}, {}),
+    "stack": ({"isEmpty", "push", "pop", "getTop"}, {}),
+    "tree": ({"isEmpty", "insertItem", "deleteItem", "retrieveItem", "inorderTraverse"}, {}),
+    "table": ({"tableIsEmpty", "tableLength", "tableInsert", "tableDelete", "tableRetrieve", "traverseTable"}, {}),
+}
 
 
-@add_message("De implementaties in de gas map zijn nog niet in orde.")
+def check_contract(cls, contract):
+    required_methods, extra_methods = CONTRACTEN[contract]
+    allowed_methods =  {*required_methods, *extra_methods}
+
+    found_methods = set()
+    for attr_name in dir(cls):
+        attr = getattr(cls, attr_name)
+
+        # skip variables
+        if not callable(attr):
+            continue
+
+        # skip private methods
+        if attr_name.startswith("__") or attr_name.startswith("_"):
+            continue
+
+        # skip allowed methods
+        if attr_name in allowed_methods:
+            found_methods.add(attr_name)
+            continue
+
+        raise RuntimeError(f"Onbekende methode `{attr_name}` gevonden in {cls.__module__}.{cls.__name__}.")
+
+    # check missing
+    missing_methods = required_methods - found_methods
+    if len(missing_methods) > 0:
+        raise RuntimeError(f"Methode {missing_methods} ontbreekt in {cls.__module__}.{cls.__name__}.")
+
+
+@add_message("De implementaties in de gas map zijn nog niet in orde (zie Sectie 12 van de opdracht voor meer informatie).")
 def test_gas_map():
     for student_dir in iterate_modules(pathlib.Path("../gas")):
         student_identifier = student_dir.name
@@ -41,5 +78,5 @@ def test_gas_map():
             module = importlib.import_module(f"gas.{student_identifier}.{module_name}")
 
             # check contract
-            cls_name, contact_name = FILES[file]
-            check_contract(getattr(module, cls_name), contact_name)
+            for cls_name, contact_name in FILES[file]:
+                check_contract(getattr(module, cls_name), contact_name)
