@@ -1,23 +1,40 @@
 class Werknemer:
-    def __init__(self, id, voornaam, achternaam, workload=0):
+    def __init__(self, id, voornaam, achternaam, capability):
         self.id = id
         self.voornaam = voornaam
         self.achternaam = achternaam
-        self.workload = workload
+        self.capability = capability  # aantal credits per tijdseenheid
+        self.huidige_bestelling = None
+        self.resterende_credits = 0
 
-    def verwerk_bestelling(self, bestelling):
-        """
-        Verwerkt een bestelling en verhoogt de workload.
+    def start_bestelling(self, bestelling):
+        if self.huidige_bestelling != None:
+            raise Exception("Werknemer is al bezig met een bestelling.")
+        if bestelling == None:
+            raise Exception("Bestelling mag niet None zijn.")
 
-        :param bestelling: De bestelling die verwerkt moet worden.
-        :return: True als verwerking gelukt is.
+        self.huidige_bestelling = bestelling
+        self.resterende_credits = bestelling.workload
 
-        Precondities:
-        - bestelling is niet None
-        - bestelling is nog niet afgehaald
+    def werk_een_tijdseenheid(self):
+        if self.huidige_bestelling ==None:
+            return
 
-        Postcondities:
-        - workload is verhoogd met 1 credit
-        - bestelling is gemarkeerd als afgehaald
-        """
+        # werknemer verwerkt credits
+        self.resterende_credits -= self.capability
 
+
+        if self.resterende_credits <= 0:
+            self.huidige_bestelling.markeer_als_klaar()
+            self.huidige_bestelling = None
+            self.resterende_credits = 0 #geen negatieve achterlaten
+
+    def is_bezig(self):
+        return self.huidige_bestelling != None
+
+    def __str__(self):
+        status = "Bezig" if self.is_bezig() else "Vrij"
+        return f"{self.voornaam} {self.achternaam} ({status})"
+
+    def __sorteren__(self, other):
+        return self.achternaam < other.achternaam

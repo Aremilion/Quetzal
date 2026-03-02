@@ -22,3 +22,5 @@ class Bestelling:
         """
         if not self.afgehaald:
             self.afgehaald = True
+
+

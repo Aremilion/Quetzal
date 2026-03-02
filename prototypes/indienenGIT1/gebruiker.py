@@ -1,29 +1,29 @@
 class Gebruiker:
-    def __init__(self, email, voornaam,achternaam,id):
-        self.zoeksleutel = email
+    def __init__(self, id, voornaam, achternaam, email):
+        self.id = id  #niet de built-in id
         self.voornaam = voornaam
-        self.achternaam= achternaam
-        self.id = id
+        self.achternaam = achternaam
+        self.email = email
+        self.bestellingen = []
 
+    def plaats_bestelling(self, bestelling):
+        if bestelling is None:
+            raise Exception("Bestelling mag niet None zijn.")
+        self.bestellingen.append(bestelling)  #alle bestel logica is voor bestellingen
 
-    def bestel(self, chocomelk, stocks):
-        """
-        Bestelt een chocolademelk.
+    def annuleer_bestelling(self, bestelling):
+        if bestelling in self.bestellingen:
+            self.bestellingen.remove(bestelling)
 
-        :param chocomelk: De chocolademelk die besteld wordt.
-        :param stocks: Het stocks object voor voorraadbeheer.
-        :return: True als bestelling gelukt is.
+    def get_bestellingen(self):
+        return self.bestellingen
 
-        Precondities:
-        - chocomelk is niet None
-        - stocks is niet None
-        - alle ingrediënten van chocomelk zijn op voorraad
+    def __str__(self):
+        return f"{self.voornaam} {self.achternaam} ({self.email})"
 
-        Postcondities:
-        - stock is verminderd volgens ingrediënten
-        - bestelling is aangemaakt
-        """
-        if chocomelk is None or stocks is None:
-            return False
+    def sorteer_key(self, attribuut="achternaam"): #standaard sorteren op achternaam
+        if not hasattr(self, attribuut):
+            raise ValueError(f"Gebruiker heeft geen attribuut '{attribuut}'")
+        return getattr(self, attribuut)
 
-        return stocks.verlaag_stock(chocomelk)
+    # vb gebruik :  werknemers.sort(key=lambda w: w.sorteer_key("id"))
