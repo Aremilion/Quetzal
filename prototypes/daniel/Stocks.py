@@ -34,3 +34,5 @@ class Stocks:
         item = self.items.pop(0)
         print("item is eruitgenomen")
         return item
+
+"naar main pushe"

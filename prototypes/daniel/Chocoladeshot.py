@@ -17,6 +17,6 @@ class Chocoladeshot:
         if kleur_melk == "zwarte" or "melk" or "bruine" or "witte":
             self.kleur = kleur_melk
             return self.kleur
-
+        "naar main pushe"
 
 

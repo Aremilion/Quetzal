@@ -26,3 +26,5 @@ class gebruiker:
         postcondition: bestelling is aangemaakt en stock verlaagd
         """
         print("Gebruiker bestelt chocolademelk ")
+
+        "naar mijn pushe"

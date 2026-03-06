@@ -26,4 +26,5 @@ class Bestelling:
         post: bestelling is afgewerkt (afgehaald blijft False tenzij later opgehaald)
         """
         print("Bestelling is afgewerkt en wordt bewaard in de BST.")
+        "naar main pushe"
 
