@@ -2,10 +2,10 @@
 # Bevat informatie over een marshmallow toevoeging
 # Zoeksleutel: id
 
-from Topping import Topping
+from Item import Item
 
-class Marshmallow(Topping):
-    def __init__(self, id, vervaldatum, prijs):
+class Marshmallow(Item):
+    def __init__(self, id, vervaldatum):
         """
         Initialiseer een nieuwe marshmallow portie
 

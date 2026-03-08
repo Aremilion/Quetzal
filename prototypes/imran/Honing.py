@@ -2,9 +2,9 @@
 # Bevat informatie over een honing toevoeging
 # Zoeksleutel: id
 
-from Topping import *
+from Item import Item
 
-class Honing(Topping):
+class Honing(Item):
     def __init__(self, id, vervaldatum):
         """
         Initialiseer een nieuwe honing portie

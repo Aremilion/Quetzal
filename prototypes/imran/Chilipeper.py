@@ -2,9 +2,9 @@
 # Bevat informatie over een chilipeper toevoeging
 # Zoeksleutel: id
 
-from Topping import Topping
+from Item import Item
 
-class Chilipeper(Topping):
+class Chilipeper(Item):
     def __init__(self, id, vervaldatum):
         """
         Initialiseer een nieuwe chilipeper portie
