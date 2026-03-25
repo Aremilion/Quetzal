@@ -1,52 +1,100 @@
+# ADT Bestelling
+
 class Bestelling:
-    """ Je krijgt een bestelling
-        :param id: id van de bestelling,
-               gebruikersid: id van de gebruiker,
-               datum: data voor timestap
-               tijd: tijd voor timestap
-               choco_id: id van de chocolademelk
-               veld: is de chocomelk afgehaald ofni
-        :return None
-        precondition: niks is None
-        postcondition: Stock is aangepast
-        """
-
-    def __int__(self, id, gebruikersid, datum,tijd, choco_id, ingredienten):
-        self.gebruikers = gebruikersid
-        self.timestap = (tijd, datum)
-        self.chocolademelkid = choco_id
-        self.zoeksleutel = id
+    def __init__(self, id, gebruikersid, chocolademelkid, timestamp, ingredienten):
+        # via parameter
+        self.id = id
+        self.gebruikersid = gebruikersid
+        self.chocolademelkid = chocolademelkid
+        self.timestamp = timestamp
         self.ingredienten = ingredienten
-        self.afgehaald = False
-        self.workload = 5 + len(ingredienten)
-        self.prijs = self.bereken_prijs(ingredienten)
-        self.afgewerkt = False
 
-    def bereken_prijs(self, ingredienten):
-        prijs = 2 #basis prijs
-        for i in ingredienten:
-            if i in ["wit","melk","bruin","zwart"]:
-                prijs += 1
-            elif i == "honing":
-                prijs += 0.5
-            elif i == "marshmallow":
-                prijs += 0.75
-            elif i == "peper":
-                prijs += 0.25
+        # niet via parameter
+        self.afgehaald = False
+        self.bewaard = True  # blijft altijd bewaard
+        self.workload = 5 + len(ingredienten)
+        self.prijs = self.__bereken_prijs()
+
+    def __bereken_prijs(self):
+        """
+        Berekent de prijs van de bestelling
+        :return: float
+        precondition: ingredienten is een lijst
+        postcondition: prijs is berekend op basis van ingredienten
+        """
+        prijs = 2.0  # basisprijs chocolademelk
+        for ingredient in self.ingredienten:
+            prijs += ingredient.prijs
         return prijs
 
+    def get_id(self):
+        """
+        Geeft het id van de bestelling terug
+        :return: int
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.id
+
+    def get_gebruikersid(self):
+        """
+        Geeft het gebruikersid terug
+        :return: int
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.gebruikersid
+
+    def get_chocolademelkid(self):
+        """
+        Geeft het chocolademelkid terug
+        :return: int
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.chocolademelkid
+
+    def get_timestamp(self):
+        """
+        Geeft de timestamp terug
+        :return: tuple (jaar, maand, dag, uur, min)
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.timestamp
+
+    def get_prijs(self):
+        """
+        Geeft de prijs van de bestelling terug
+        :return: float
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.prijs
+
+    def get_workload(self):
+        """
+        Geeft de workload van de bestelling terug
+        :return: int
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.workload
+
+    def is_afgehaald(self):
+        """
+        Geeft terug of de bestelling afgehaald is
+        :return: bool
+        precondition: bestelling bestaat
+        postcondition: None
+        """
+        return self.afgehaald
+
     def markeer_afgehaald(self):
-        return self.afgehaald == True
-
-
-    def __b_afgewerkt(self):
         """
-        b_afgewerkt
+        Markeert de bestelling als afgehaald
         :return: None
-        pre: bestelling bestaat
-        post: bestelling is afgewerkt (afgehaald blijft False tenzij later opgehaald)
+        precondition: bestelling bestaat en is nog niet afgehaald
+        postcondition: afgehaald is True
         """
-        print("Bestelling is afgewerkt en wordt bewaard in de BST.")
-        "naar main pushe"
-        return self.afgewerkt == True
-
+        self.afgehaald = True

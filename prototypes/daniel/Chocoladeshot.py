@@ -8,7 +8,7 @@ class Chocoladeshot:
             precondition: is niet None
             Postcondition: 1 shot minder van de Stock"""
 
-    def __int__(self, id, kleur_melk, verval_data):
+    def __init__(self, id, kleur_melk, verval_data):
         self.prijs = 1
 
         self.datum_slecht = verval_data
