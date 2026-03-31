@@ -720,3 +720,30 @@ class TwoThreeTree:
         else:
             self.merge_with_left(parent, index + 1)
 
+
+
+class TwoThreeTreeTable:
+    def __init__(self):
+        self.tree = TwoThreeTree()
+
+    def tableIsEmpty(self):
+        return self.tree.isEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def increment(val):
+            count[0] += 1
+        self.tree.inorderTraverse(increment)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        return self.tree.insertItem(newItem)
+
+    def tableDelete(self, searchKey):
+        return self.tree.deleteItem(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self.tree.retrieveItem(searchKey)
+
+    def traverseTable(self, visit):
+        self.tree.inorderTraverse(visit)

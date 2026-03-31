@@ -316,3 +316,31 @@ class Node_234:
                     self.children.append(child)
                 else:
                     self.children.append(None)
+
+
+class TwoThreeFourTreeTable:
+    def __init__(self):
+        self.tree = TwoThreeFourTree()
+
+    def tableIsEmpty(self):
+        return self.tree.IsEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def increment(val):
+            count[0] += 1
+        self.tree.inorderTraverse(increment)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        return self.tree.insertItem(newItem)
+
+    def tableDelete(self, searchKey):
+        return self.tree.deleteItem(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self.tree.retrieveItem(searchKey)
+
+    def traverseTable(self, visit):
+        self.tree.inorderTraverse(visit)
+
