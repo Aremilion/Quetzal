@@ -24,8 +24,9 @@ def test_scenario(scenario_name: str):
 
     expected_hash = SCENARIOS[scenario_name]
 
-    scenario_main_path = (Path("scenarios") / scenario_name).with_suffix(".txt")
-    scenario_output_path = (Path("scenarios") / scenario_name).with_suffix(".html")
+    scenarios_dir = Path(__file__).parent.parent / "scenarios"
+    scenario_main_path = (scenarios_dir / scenario_name).with_suffix(".txt")
+    scenario_output_path = (scenarios_dir / scenario_name).with_suffix(".html")
 
     with open(scenario_main_path) as scenario_main_file:
         scenario = scenario_main_file.read()
@@ -44,7 +45,8 @@ def test_scenario(scenario_name: str):
 def test_honing_stock():
     from quetzal.app import App
 
-    scenario_main_path = (Path("scenarios") / "scenario1").with_suffix(".txt")
+    scenarios_dir = Path(__file__).parent.parent / "scenarios"
+    scenario_main_path = (scenarios_dir / "scenario1").with_suffix(".txt")
 
     app_instance = App()
     honing_stock_tabel = app_instance.get_honing_stock_tabel()

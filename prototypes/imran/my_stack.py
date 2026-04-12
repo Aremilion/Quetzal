@@ -38,11 +38,11 @@ class MyStack:
         if data is None:
             print("Error: Data cannot be None")
             return False
-        old_size = self.getSize()
+        old_size = self.__getSize()
         new_link = Link(data)
         new_link.next = self.top
         self.top = new_link
-        if old_size + 1 != self.getSize():
+        if old_size + 1 != self.__getSize():
             print("Error: Failed to add data")
             return False
         if self.getTop() != [data, True]:
@@ -59,13 +59,13 @@ class MyStack:
         if self.isEmpty():
             return [None, False]
         else:
-            old_size = self.getSize()
+            old_size = self.__getSize()
             returndata = self.top.data
             self.top = self.top.next
-            if old_size - 1 == self.getSize():
+            if old_size - 1 == self.__getSize():
                 return [returndata, True]
             print("Error: Failed to remove data")
-            return False
+            return [None, False]
 
     def getTop(self):
         """
@@ -84,7 +84,7 @@ class MyStack:
         :return: List representation of the stack
         """
 
-        size = self.getSize()
+        size = self.__getSize()
         l = [None] * size
         old_top = self.getTop()
         current = self.top
@@ -104,7 +104,7 @@ class MyStack:
         :param data: List of elements to load (first element will be at bottom)
         :pre: data is a list (or iterable)
         """
-        self.clear()
+        self.__clear()
         for d in data:
             self.push(d)
 
@@ -131,7 +131,4 @@ class MyStack:
         while current is not None:
             current = current.next
             size += 1
-        if not self.isEmpty() and size == 0:
-            print("Error: Failed to get size")
-            return False
         return size

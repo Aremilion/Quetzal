@@ -1,0 +1,22 @@
+# Scenario: scenario2.txt
+# Modeloplossing: scenario2.model.html
+
+shot melk 10 2030 5 1
+shot melk 10 2030 6 10
+shot wit 10 2030 5 1
+shot zwart 5 2030 5 1
+shot bruin 20 2030 5 1
+honing 10 2030 5 1
+marshmallow 10 2030 5 1
+chilipeper 5 2030 5 1
+gebruiker Tom Hofkens tom.hofkens@uantwerpen.be
+gebruiker John Doe john@doe.com
+werknemer Jane Doe 5
+werknemer Wim Hofkens 2
+
+start 5
+
+1 bestel tom.hofkens@uantwerpen.be melk chilipeper marshmallow 2026 2 16 11 30
+2 bestel john@doe.com zwart chilipeper zwart marshmallow 2026 2 16 11 35
+2 bestel tom.hofkens@uantwerpen.be melk marshmallow 2026 2 16 11 36
+3 stock shot melk 4 2030 5 1

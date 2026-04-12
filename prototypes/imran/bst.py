@@ -28,12 +28,12 @@ class BST:
         return False
 
     def searchTreeRetrieve(self, key):
-        if self.getNodeAt(key)[1]:
-            return [self.getNodeAt(key)[0].data, True]
+        node_res = self._getNodeAt(key)
+        if node_res[1]:
+            return [node_res[0].data, True]
         return [None, False]
 
-
-    def __getNodeAt(self, key):
+    def _getNodeAt(self, key):
         if self.isEmpty():
             return [None, False]
         current = self.root
@@ -50,66 +50,75 @@ class BST:
                 current = current.right_child
         return [None, False]
 
-
     def inorderTraverse(self, flag):
         if not self.isEmpty():
-            self.root.inorder(flag)
+            self.root._inorder(flag)
 
-    def __save(self):
-        return self.root.save()
+    def _save(self):
+        return self.root._save()
 
-    def __load(self, tree):
+    def _load(self, tree):
         root = tree.get('root')
         if root:
             self.root = Node(tree['root'], tree['root'])
-            self.root.load(tree)
+            self.root._load(tree)
 
     def searchTreeDelete(self, key):
-        check = self.getNodeAt(key)
+        check = self._getNodeAt(key)
         if check[1]:
             target = check[0]
 
             if not target.left_child and not target.right_child:
-                if target.isLeftChild():
+                if target._isLeftChild():
                     target.parent.left_child = None
-                elif target.isRightChild():
+                elif target._isRightChild():
                     target.parent.right_child = None
+                elif target is self.root:
+                    self.root = None
 
             elif target.left_child and not target.right_child:
                 successor = target.left_child
-                if target.isLeftChild():
+                if target._isLeftChild():
                     target.parent.left_child = successor
-                elif target.isRightChild():
+                elif target._isRightChild():
                     target.parent.right_child = successor
+                elif target is self.root:
+                    self.root = successor
                 successor.parent = target.parent
 
             elif target.right_child and not target.left_child:
                 successor = target.right_child
-                if target.isLeftChild():
+                if target._isLeftChild():
                     target.parent.left_child = successor
-                elif target.isRightChild():
+                elif target._isRightChild():
                     target.parent.right_child = successor
+                elif target is self.root:
+                    self.root = successor
                 successor.parent = target.parent
 
             else:
-                successor = target.inOrderSuccessor()
-                if successor.isLeftChild():
+                successor = target._inOrderSuccessor()
+                if successor._isLeftChild():
                     successor.parent.left_child = None
-                elif successor.isRightChild():
+                elif successor._isRightChild():
                     successor.parent.right_child = None
+                
                 successor.left_child = target.left_child
-                successor.left_child.parent = successor
+                if successor.left_child:
+                    successor.left_child.parent = successor
+                
                 successor.right_child = target.right_child
-                successor.right_child.parent = successor
+                if successor.right_child:
+                    successor.right_child.parent = successor
 
-                if not target.parent:
+                if target is self.root:
                     successor.parent = None
                     self.root = successor
                 else:
-                    if target.isLeftChild():
+                    if target._isLeftChild():
                         target.parent.left_child = successor
                         successor.parent = target.parent
-                    elif target.isRightChild():
+                    elif target._isRightChild():
                         target.parent.right_child = successor
                         successor.parent = target.parent
             return True
@@ -126,15 +135,18 @@ class Node:
         self.right_child = None
         self.parent = None
 
-    def inorder(self, flag):
+    def _inorder(self, flag):
         if self.left_child:
-            self.left_child.inorder(flag)
+            self.left_child._inorder(flag)
         if flag:
-            print(self.data)
+            if callable(flag):
+                flag(self.data)
+            else:
+                print(self.data)
         if self.right_child:
-            self.right_child.inorder(flag)
+            self.right_child._inorder(flag)
 
-    def inOrderSuccessor(self):
+    def _inOrderSuccessor(self):
         if self.right_child:
             current = self.right_child
             while current.left_child:
@@ -150,30 +162,29 @@ class Node:
 
         return parent
 
-    def isLeftChild(self):
-        if self.parent.left_child == self:
+    def _isLeftChild(self):
+        if self.parent and self.parent.left_child == self:
             return True
         return False
 
-    def isRightChild(self):
-        if self.parent.right_child == self:
+    def _isRightChild(self):
+        if self.parent and self.parent.right_child == self:
             return True
         return False
 
-
-    def save(self):
+    def _save(self):
         result = {'root': self.data}
         if self.left_child or self.right_child:
             children = [None, None]
             if self.left_child:
-                children[0] = self.left_child.save()
+                children[0] = self.left_child._save()
             if self.right_child:
-                children[1] = self.right_child.save()
+                children[1] = self.right_child._save()
             result['children'] = children
 
         return result
 
-    def load(self, tree):
+    def _load(self, tree):
         children = tree.get('children')
         if children:
             left_tree = children[0]
@@ -182,12 +193,12 @@ class Node:
                 if left_tree.get('root'):
                     self.left_child = Node(left_tree['root'], left_tree['root'])
                     self.left_child.parent = self
-                    self.left_child.load(left_tree)
+                    self.left_child._load(left_tree)
             if right_tree:
                 if right_tree.get('root'):
                     self.right_child = Node(right_tree['root'], right_tree['root'])
                     self.right_child.parent = self
-                    self.right_child.load(right_tree)
+                    self.right_child._load(right_tree)
 
 
 def createTreeItem(key,data):
@@ -195,3 +206,29 @@ def createTreeItem(key,data):
     return node
 
 
+class BSTTable:
+    def __init__(self):
+        self._bst = BST()
+
+    def tableIsEmpty(self):
+        return self._bst.isEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def visitor(item):
+            count[0] += 1
+        self._bst.inorderTraverse(visitor)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        node = createTreeItem(newItem.key, newItem)
+        return self._bst.searchTreeInsert(node)
+
+    def tableDelete(self, searchKey):
+        return self._bst.searchTreeDelete(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self._bst.searchTreeRetrieve(searchKey)
+
+    def traverseTable(self, visit):
+        self._bst.inorderTraverse(visit)

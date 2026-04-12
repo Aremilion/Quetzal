@@ -4,35 +4,36 @@ def createTreeItem(key, val):
 
 class TwoThreeFourTree:
     def __init__(self):
-        self.tree = TwoThreeFourTreeImplementation()
-        self.size = 0
+        self._tree = TwoThreeFourTreeImplementation()
+        self._size = 0
 
-    def IsEmpty(self):
-        return self.tree.isEmpty()
+    def isEmpty(self):
+        return self._tree.isEmpty()
 
     def insertItem(self, new_item):
-        success = self.tree.insertItem(new_item)
+        success = self._tree.insertItem(new_item)
         if success:
-            self.size += 1
+            self._size += 1
         return success
 
     def deleteItem(self, search_key):
-        success = self.tree.deleteItem(search_key)
+        success = self._tree.deleteItem(search_key)
         if success:
-            self.size -= 1
+            self._size -= 1
         return success
 
     def retrieveItem(self, search_key):
-        return self.tree.retrieveItem(search_key)
+        return self._tree.retrieveItem(search_key)
 
     def inorderTraverse(self, visit):
-        self.tree.inorderTraverse(visit)
+        if not self.isEmpty():
+            self._tree.inorderTraverse(visit)
 
-    def __save(self):
-        return self.tree.save()
+    def _save(self):
+        return self._tree.save()
 
-    def __load(self, tree_dict):
-        return self.tree.load(tree_dict)
+    def _load(self, tree_dict):
+        return self._tree.load(tree_dict)
 
 
 class TwoThreeFourTreeImplementation:
@@ -135,9 +136,9 @@ class TwoThreeFourTreeImplementation:
 
         return [None, False]
 
-    def inorderTraverse(self, flag):
+    def inorderTraverse(self, visit):
         if not self.isEmpty():
-            self.root.inorder(flag)
+            self.root._inorder(visit)
 
     def save(self):
         if self.isEmpty():
@@ -160,14 +161,14 @@ class TwoThreeFourTreeImplementation:
         if not found[1]:
             return False
 
-        node_and_i = self.locate(key)
+        node_and_i = self._locate(key)
         if node_and_i[0] is None:
             return False
 
         node, key_i = node_and_i
 
         if node.children:
-            succ_node, succ_i = self.successor(node, key_i)
+            succ_node, succ_i = self._successor(node, key_i)
             node.keys[key_i], succ_node.keys[succ_i] = succ_node.keys[succ_i], node.keys[key_i]
             node_to_delete_from = succ_node
             delete_key = succ_i
@@ -183,12 +184,12 @@ class TwoThreeFourTreeImplementation:
 
         return True
 
-    def locate(self, key):
+    def _locate(self, key):
         current = self.root
 
         while current:
             if current != self.root and len(current.keys) == 1:
-                current = self.adjust(current)
+                current = self._adjust(current)
 
             for i, (k, _) in enumerate(current.keys):
                 if key == k:
@@ -206,20 +207,20 @@ class TwoThreeFourTreeImplementation:
 
         return None, -1
 
-    def successor(self, node, key_i):
+    def _successor(self, node, key_i):
         current = node.children[key_i + 1]
 
         while current.children:
             if len(current.keys) == 1:
-                current = self.adjust(current)
+                current = self._adjust(current)
             current = current.children[0]
 
         if len(current.keys) == 1:
-            current = self.adjust(current)
+            current = self._adjust(current)
 
         return current, 0
 
-    def adjust(self, node):
+    def _adjust(self, node):
         parent = node.parent
         node_i = parent.children.index(node)
 
@@ -284,21 +285,26 @@ class Node_234:
         self.children = []
         self.parent = None
 
-    def inorder(self, func):
-        if len(self.children) > 0:
-            self.children[0].inorder(func)
-
+    def _inorder(self, func):
+        i = 0
         for i in range(len(self.keys)):
+            if i < len(self.children) and self.children[i]:
+                self.children[i]._inorder(func)
             func(self.keys[i][1])
-            if i + 1 < len(self.children):
-                self.children[i + 1].inorder(func)
+        if i + 1 < len(self.children) and self.children[i+1]:
+            self.children[i+1]._inorder(func)
+        elif not self.keys and self.children and self.children[0]:
+            self.children[0]._inorder(func)
 
     def save(self):
         result = {'root': [k for k, _ in self.keys]}
         if self.children:
             children_list = []
             for child in self.children:
-                children_list.append(child.save())
+                if child:
+                    children_list.append(child.save())
+                else:
+                    children_list.append(None)
             result['children'] = children_list
         return result
 
@@ -316,3 +322,30 @@ class Node_234:
                     self.children.append(child)
                 else:
                     self.children.append(None)
+
+
+class TwoThreeFourTreeTable:
+    def __init__(self):
+        self._tree = TwoThreeFourTree()
+
+    def tableIsEmpty(self):
+        return self._tree.isEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def visitor(item):
+            count[0] += 1
+        self._tree.inorderTraverse(visitor)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        return self._tree.insertItem(createTreeItem(newItem.key, newItem))
+
+    def tableDelete(self, searchKey):
+        return self._tree.deleteItem(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self._tree.retrieveItem(searchKey)
+
+    def traverseTable(self, visit):
+        self._tree.inorderTraverse(visit)

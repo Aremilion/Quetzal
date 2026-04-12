@@ -1,44 +1,76 @@
 """
-!DE CODE IN DIT BESTAND MOET NIET (MAAR MAG WEL) AANGEPAST WORDEN!
-
-Dit is een helper bestand om tijdens het ontwikkelen snel jullie systeem te testen.
-Deze code roept het systeem aan met een bepaald invoerbestand.
-Je kan zo gemakkelijk zelf invoerbestanden maken om zaken te testen.
-
-Het commando `python main.py voorbeeld` zal het invoerbestand `scenarios/voorbeeld.txt` lezen
-en een log schrijven naar `scenarios/voorbeeld.html`.
-
-Zie quetzal/app.py voor meer informatie over de App klasse die jullie moeten implementeren.
+Helper bestand om scenario's uit te voeren.
+Gebruik:
+  python main.py scenario1 scenario2    -> Voert specifieke scenario's uit
+  python main.py all                    -> Voert ALLE scenario's uit
+  python main.py                        -> Toont beschikbare scenario's
 """
 
 import argparse
 import pathlib
 import sys
+import os
 
 from quetzal.app import App
 
+def get_available_scenarios():
+    """Zoekt alle .txt bestanden in scenarios/ en tests/scenarios/"""
+    paths = [pathlib.Path("scenarios"), pathlib.Path("tests/scenarios")]
+    scenarios = set()
+    for p in paths:
+        if p.exists():
+            for f in p.glob("*.txt"):
+                scenarios.add(f.stem)
+    return sorted(list(scenarios))
+
+def run_scenario(name):
+    """Voert een enkel scenario uit en schrijft de output."""
+    scenario_main_path = pathlib.Path("scenarios") / f"{name}.txt"
+    if not scenario_main_path.is_file():
+        scenario_main_path = pathlib.Path("tests/scenarios") / f"{name}.txt"
+
+    if not scenario_main_path.is_file():
+        print(f"  [Error] Scenario `{name}` niet gevonden.")
+        return False
+
+    # Output gaat naar scenarios/ of root
+    out_dir = pathlib.Path("scenarios")
+    if not out_dir.exists():
+        out_dir = pathlib.Path(".")
+    scenario_output_path = out_dir / f"{name}.html"
+
+    try:
+        app_instance = App()
+        with open(scenario_main_path) as f:
+            output = app_instance.run(f.read())
+            with open(scenario_output_path, "w") as out_f:
+                out_f.write(output)
+        print(f"  [OK] {name} -> {scenario_output_path}")
+        return True
+    except Exception as e:
+        print(f"  [FAIL] {name}: {e}")
+        return False
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("scenario_name", type=str)
+    parser.add_argument("scenario_names", type=str, nargs='*', help="Namen van scenario's of 'all'")
     args = parser.parse_args()
 
-    scenario_main_path = (
-        pathlib.Path("scenarios") / args.scenario_name
-    ).with_suffix(".txt")
-    scenario_output_path = (
-        pathlib.Path("scenarios") / args.scenario_name
-    ).with_suffix(".html")
+    available = get_available_scenarios()
 
-    if not scenario_main_path.is_file():
-        print(f"Scenario `{scenario_main_path}` bestaat niet", file=sys.stderr)
-        exit(1)
+    if not args.scenario_names:
+        print("Beschikbare scenario's:")
+        for s in available:
+            print(f"  - {s}")
+        print("\nGebruik: python main.py <naam> of python main.py all")
+        sys.exit(0)
 
-    app_instance = App()
-    with open(scenario_main_path) as scenario_main_file:
-        scenario = scenario_main_file.read()
-        output = app_instance.run(scenario)
+    targets = []
+    if "all" in args.scenario_names:
+        targets = available
+    else:
+        targets = args.scenario_names
 
-        with open(scenario_output_path, "w") as scenario_output_file:
-            scenario_output_file.write(output)
-            print(f"Output geschreven naar `{scenario_output_path}`")
+    print(f"Systeem wordt uitgevoerd voor {len(targets)} scenario('s)...")
+    for target in targets:
+        run_scenario(target)

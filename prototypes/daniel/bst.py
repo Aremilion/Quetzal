@@ -3,10 +3,8 @@ class Node:
         self.key = key
         self.value = val
 
-
 def createTreeItem(key, val):
     return Node(key, val)
-
 
 class BST:
     def __init__(self):
@@ -17,7 +15,6 @@ class BST:
     def isEmpty(self):
         return self.root is None
 
-    # ---------- INSERT ----------
     def searchTreeInsert(self, treeItem):
         if self.isEmpty():
             self.root = treeItem
@@ -33,9 +30,8 @@ class BST:
                 self.rightChild = BST()
             return self.rightChild.searchTreeInsert(treeItem)
 
-        return False  # duplicate key
+        return False
 
-    # ---------- RETRIEVE ----------
     def searchTreeRetrieve(self, key):
         if self.isEmpty():
             return (None, False)
@@ -52,7 +48,6 @@ class BST:
 
         return (self.root.value, True)
 
-    # ---------- INORDER ----------
     def inorderTraverse(self, visit_function):
         if self.isEmpty():
             return
@@ -62,8 +57,7 @@ class BST:
         if self.rightChild:
             self.rightChild.inorderTraverse(visit_function)
 
-    # ---------- SUCCESSOR ----------
-    def successor(self):
+    def __successor(self):
         current = self.rightChild
         if current is None or current.isEmpty():
             return None
@@ -71,7 +65,6 @@ class BST:
             current = current.leftChild
         return current
 
-    # ---------- DELETE ----------
     def searchTreeDelete(self, key):
         if self.isEmpty():
             return False
@@ -86,15 +79,12 @@ class BST:
                 return self.rightChild.searchTreeDelete(key)
             return False
 
-        # key gevonden
-        # geen kinderen
         if (self.leftChild is None or self.leftChild.isEmpty()) and (
             self.rightChild is None or self.rightChild.isEmpty()
         ):
             self.root = None
             return True
 
-        # enkel rechter kind
         if self.leftChild is None or self.leftChild.isEmpty():
             temp = self.rightChild
             self.root = temp.root
@@ -102,7 +92,6 @@ class BST:
             self.rightChild = temp.rightChild
             return True
 
-        # enkel linker kind
         if self.rightChild is None or self.rightChild.isEmpty():
             temp = self.leftChild
             self.root = temp.root
@@ -110,9 +99,33 @@ class BST:
             self.rightChild = temp.rightChild
             return True
 
-        # twee kinderen
-        suc = self.successor()
+        suc = self.__successor()
         self.root = suc.root
         self.rightChild.searchTreeDelete(suc.root.key)
         return True
 
+class BSTTable:
+    def __init__(self):
+        self._bst = BST()
+
+    def tableIsEmpty(self):
+        return self._bst.isEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def visitor(item):
+            count[0] += 1
+        self._bst.inorderTraverse(visitor)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        return self._bst.searchTreeInsert(createTreeItem(newItem.key, newItem))
+
+    def tableDelete(self, searchKey):
+        return self._bst.searchTreeDelete(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self._bst.searchTreeRetrieve(searchKey)
+
+    def traverseTable(self, visit):
+        self._bst.inorderTraverse(visit)

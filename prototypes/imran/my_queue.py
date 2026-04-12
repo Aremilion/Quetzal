@@ -36,7 +36,6 @@ class MyQueue:
             print("Error: Cannot enqueue None")
             return False
 
-        old_back = self.back
         new_link = Link(data)
 
         if self.isEmpty():
@@ -45,15 +44,6 @@ class MyQueue:
             self.back.next = new_link
             self.back = new_link
 
-        if self.isEmpty():
-            print("Error: Queue empty after enqueue")
-            return False
-        if self.back != new_link:
-            print("Error: Back not updated correctly")
-            return False
-        if old_back is not None and old_back.next != new_link:
-            print("Error: Link not properly set")
-            return False
         return True
 
     def dequeue(self):
@@ -75,13 +65,6 @@ class MyQueue:
         if self.front is None:
             self.back = None
 
-        # Post-condition verification
-        if not self.isEmpty() and self.front == old_front:
-            print("Error: Front not updated")
-            return [None, False]
-        if old_front.next is not None and self.front != old_front.next:
-            print("Error: Invalid front update")
-            return [None, False]
         return [returndata, True]
 
     def getFront(self):
@@ -119,9 +102,9 @@ class MyQueue:
         Replaces queue contents with given data
         :param data: Iterable to load (front will be data[-1])
         """
-        self.clear()
+        self.__clear()
         size = 0
-        for d in data:
+        for _ in data:
             size += 1
 
         index = size - 1
@@ -136,6 +119,4 @@ class MyQueue:
         """
         while not self.isEmpty():
             self.dequeue()
-        if self.isEmpty():
-            return True
-        return False
+        return self.isEmpty()

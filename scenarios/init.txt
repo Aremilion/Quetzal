@@ -1,0 +1,22 @@
+# Scenario: init.txt
+# Modeloplossing: init.model.html
+#
+# Dit scenario gaat na of het initialisatie deel van het script goed werkt.
+#
+# Er wordt een werknemer met 12 credits aangemaakt
+# Er wordt een gebruiker aangemaakt (wordt niet in de log getoond).
+# Voor elke ingrediëntensoort worden een aantal porties aan de stock toegevoegd.
+
+werknemer Wim Hofkens 12
+
+gebruiker John Doe john@doe.com
+
+shot wit 1 2030 1 1
+shot melk 2 2030 1 1
+shot bruin 3 2030 1 1
+shot zwart 4 2030 1 1
+honing 5 2030 1 1
+marshmallow 6 2030 1 1
+chilipeper 7 2030 1 1
+
+start 0

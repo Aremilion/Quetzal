@@ -17,7 +17,7 @@ class TwoThreeTree:
         self.root = None  # start met lege boom
 
     # helper om key uit item te halen
-    def getKey(self, item):
+    def __getKey(self, item):
         return item["key"]
 
     # controleer of de boom leeg is
@@ -30,14 +30,14 @@ class TwoThreeTree:
         while cur:
             # controleer items in huidige node
             for it in cur.items:
-                if self.getKey(it) == key:  # key gevonden
+                if self.__getKey(it) == key:  # key gevonden
                     return it["value"], True
             if cur.isLeaf():  # key niet gevonden in blad
                 return None, False
             # bepaal welk kind we moeten doorzoeken
-            if key < self.getKey(cur.items[0]):
+            if key < self.__getKey(cur.items[0]):
                 cur = cur.children[0]
-            elif len(cur.items) == 1 or key < self.getKey(cur.items[1]):
+            elif len(cur.items) == 1 or key < self.__getKey(cur.items[1]):
                 cur = cur.children[1]
             else:
                 cur = cur.children[2]
@@ -51,19 +51,19 @@ class TwoThreeTree:
 
         path = []  # houd het pad bij voor later herstructureren
         cur = self.root
-        k = self.getKey(item)
+        k = self.__getKey(item)
 
         while True:
             # controleer of key al bestaat
             for it in cur.items:
-                if self.getKey(it) == k:
+                if self.__getKey(it) == k:
                     return False
             if cur.isLeaf():  # bij blad stoppen we
                 break
             # bepaal index van kind waar we verder gaan
-            if k < self.getKey(cur.items[0]):
+            if k < self.__getKey(cur.items[0]):
                 idx = 0  # links
-            elif len(cur.items) == 1 or k < self.getKey(cur.items[1]):
+            elif len(cur.items) == 1 or k < self.__getKey(cur.items[1]):
                 idx = 1  # midden
             else:
                 idx = 2  # rechts
@@ -72,7 +72,7 @@ class TwoThreeTree:
 
         # voeg item toe in leaf en sorteer
         cur.items.append(item)
-        cur.items.sort(key=self.getKey)
+        cur.items.sort(key=self.__getKey)
 
         # splitsen van node als er 3 items in zitten
         while len(cur.items) == 3:
@@ -92,7 +92,7 @@ class TwoThreeTree:
             # voeg middelste item toe aan ouder en herstructureer
             parent, idx = path.pop()
             parent.items.append(b) # b toev aan ouder node
-            parent.items.sort(key=self.getKey)
+            parent.items.sort(key=self.__getKey)
             parent.children.pop(idx) # pop b
             parent.children.insert(idx, left) # links moet links
             parent.children.insert(idx + 1, right)
@@ -160,7 +160,7 @@ class TwoThreeTree:
             nonlocal deleted
             # zoek key in huidige node
             for i, it in enumerate(node.items): # enumerate is zoals de .items() bij dicts
-                if self.getKey(it) == key:
+                if self.__getKey(it) == key:
                     deleted = True
                     if node.isLeaf():  # blad -> gewoon verwijderen
                         node.items.pop(i)
@@ -168,7 +168,7 @@ class TwoThreeTree:
                     # niet-blad -> vervang door successor
                     succ = __min_item(node.children[i + 1])
                     node.items[i] = succ # zet succ op nieuwe plek
-                    __delete_rec(node.children[i + 1], self.getKey(succ)) # delete oude succ
+                    __delete_rec(node.children[i + 1], self.__getKey(succ)) # delete oude succ
                     if len(node.children[i + 1].items) == 0: # check of oude succ nu leeg is
                         __fix_underflow(node, i + 1)
                     return
@@ -176,9 +176,9 @@ class TwoThreeTree:
             # key niet in huidige node -> bepaal welk kind key bevat
             if node.isLeaf():
                 return
-            if key < self.getKey(node.items[0]):
+            if key < self.__getKey(node.items[0]):
                 idx = 0
-            elif len(node.items) == 1 or key < self.getKey(node.items[1]):
+            elif len(node.items) == 1 or key < self.__getKey(node.items[1]):
                 idx = 1
             else:
                 idx = 2
@@ -212,3 +212,28 @@ class TwoThreeTree:
                 __rec(node.children[2])
         __rec(self.root)
 
+class TwoThreeTreeTable:
+    def __init__(self):
+        self._tree = TwoThreeTree()
+
+    def tableIsEmpty(self):
+        return self._tree.isEmpty()
+
+    def tableLength(self):
+        count = [0]
+        def visitor(item):
+            count[0] += 1
+        self._tree.inorderTraverse(visitor)
+        return count[0]
+
+    def tableInsert(self, newItem):
+        return self._tree.insertItem(createTreeItem(newItem.key, newItem))
+
+    def tableDelete(self, searchKey):
+        return self._tree.deleteItem(searchKey)
+
+    def tableRetrieve(self, searchKey):
+        return self._tree.retrieveItem(searchKey)
+
+    def traverseTable(self, visit):
+        self._tree.inorderTraverse(visit)
