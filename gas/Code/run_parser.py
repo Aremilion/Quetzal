@@ -1,4 +1,4 @@
-from opdracht.Code.app import App
+from gas.Code.app import App
 
 invoer = """
 shot melk 10 2030 5 1

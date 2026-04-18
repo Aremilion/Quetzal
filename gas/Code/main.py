@@ -3,7 +3,7 @@ Scenario 1 - Eenvoudig prototype
 Enkel werknemers en bestellingen (geen stock, geen ingrediënten)
 Implementatie met print statements zoals gevraagd
 """
-
+from Stock import Stocks
 from Bestelling import Bestelling
 from Werknemer import Werknemer
 from prototypes.imran.DoublyLinkedChain import LinkedChain
@@ -130,7 +130,7 @@ Implementatie met print statements zoals gevraagd
 
 from Werknemer import Werknemer
 from Gebruiker import Gebruiker
-from Chocolademelk import Chocolademelk
+from chocomelk import Chocolademelk
 from Chocoladeshot import Chocoladeshot
 from Honing import Honing
 from prototypes.imran.DoublyLinkedChain import LinkedChain
@@ -144,7 +144,7 @@ ketting_werknemers = LinkedChain()
 stack_werknemers = MyStack()
 queue_bestellingen = MyQueue()
 bst_bestellingen = BST()
-stock = Stock()
+stock = Stocks()
 
 # 1. Maak een gebruiker Els en plaats die in de ketting van alle gebruikers.
 els = Gebruiker(1, "Els", "Janssens", "els@example.com")

@@ -1,4 +1,4 @@
-from opdracht.Code.BST import BSTTable
+from gas.Code.BST import BSTTable
 
 class Stocks:
     def __init__(self):

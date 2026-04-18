@@ -9,17 +9,18 @@ Noot: App.run() zal hoogstens één keer uitgevoerd worden. Voor elke invoer wor
 Noot: Na het aanmaken van een App object, mogen de interne datastructuren niet overschreven worden.
       Het moeten altijd dezelfde objecten zijn (zowel voor als na het uitvoeren van een script).
 """
-from opdracht.Code.BST import BSTTable
-from opdracht.Code.Bestelling import Bestelling
-from opdracht.Code.Gebruiker import Gebruiker
-from opdracht.Code.MyStack import MyStack
-from opdracht.Code.MyQueue import MyQueue
-from opdracht.Code.Chocoladeshot import Chocoladeshot
-from opdracht.Code.Honing import Honing
-from opdracht.Code.Werknemer import Werknemer
-from opdracht.Code.Marshmallow import Marshmallow
-from opdracht.Code.Chilipeper import Chilipeper
-from opdracht.Code.Stock import Stocks
+from gas.Code.BST import BSTTable
+from gas.Code.Bestelling import Bestelling
+from gas.Code.Gebruiker import Gebruiker
+from gas.Code.MyStack import MyStack
+from gas.Code.MyQueue import MyQueue
+from gas.Code.Chocoladeshot import Chocoladeshot
+from gas.Code.Honing import Honing
+from gas.Code.Werknemer import Werknemer
+from gas.Code.Marshmallow import Marshmallow
+from gas.Code.Chilipeper import Chilipeper
+from gas.Code.Stock import Stocks
+
 
 
 
@@ -194,7 +195,7 @@ class App:
                     self._werknemer_tabel.tableInsert(werknemer)
                     self._werknemer_stack.push(werknemer) #werknemer beschikbaar maken
 
-                    from opdracht.Code.Prestatie import Prestatie  # of hoe jouw klasse heet
+                    from gas.Code.Prestatie import Prestatie  # of hoe jouw klasse heet
                     prestatie = Prestatie(werknemer.key)
                     self._prestatie_tabel.tableInsert(prestatie)
                 #start
