@@ -1,4 +1,11 @@
 
+"""
+DISCLAIMER:
+ChatGPT is gebruik geweest voor het opstellen van het grootste deel van de commentaar
+Ook heb ik deze tool soms gebruikt ter verduidlijking van leerstof en ter vervollediging van
+functies als ik zelf vast zat. Bij functies waar dit het geval is, staat dit vermeld.
+"""
+
 def createTreeItem(key, val):
     """
     CONTRACT: createTreeItem(key, val)
@@ -162,6 +169,7 @@ class TwoThreeTree:
         return None, False
 
     def insertItem(self, treeItem):
+        # DISCLAIMER: ChatGPT is gebruikt ter vervollediging van deze functie
         """
         CONTRACT: insertItem(treeItem)
         Input:
@@ -287,7 +295,7 @@ class TwoThreeTree:
 
         recursive(self.root)
 
-    #DISCLAIMER: ChatGPT is gebruikt ter vervollediging van deze functie (vooral bij het delete_rec gedeelte)
+    #DISCLAIMER: ChatGPT is gebruikt ter vervollediging van deze functie
     def deleteItem(self, searchKey):
         """
         CONTRACT: deleteItem(searchKey)
