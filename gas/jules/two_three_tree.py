@@ -1,14 +1,4 @@
-#2-3 boom voor GAS-examen || Warre Beeckmans
-"""
-DISCLAIMER:
-ChatGPT is gebruik geweest voor het opstellen van het grootste deel van de commentaar
-Ook heb ik deze tool soms gebruikt ter verduidlijking van leerstof en ter vervollediging van
-functies als ik zelf vast zat. Bij functies waar dit het geval is, staat dit vermeld.
-"""
 
-#--------------------------------------
-#---------- CREATE TREE ITEM ----------
-#--------------------------------------
 def createTreeItem(key, val):
     """
     CONTRACT: createTreeItem(key, val)
@@ -27,9 +17,6 @@ def createTreeItem(key, val):
     return {"key": key, "value": val}
 
 
-#--------------------------------
-#---------- NODE CLASS ----------
-#--------------------------------
 class Node:
     """
     CONTRACT: Node(items=None, children=None)
@@ -54,17 +41,16 @@ class Node:
         Postcondities:
           - self.items en self.children zijn geïnitialiseerd
         """
-        if items is not None:
+        if items is not None:  #als er een item is mag je initializen
             self.items = items
         else:
-            self.items = []
+            self.items = []  #alle niet gevulde items worden lijsten
 
-        if children is not None:
+        if children is not None:  #hetzelfde vr kids
             self.children = children
         else:
             self.children = []
 
-    #---------- IS LEAF? ----------
     def isLeaf(self):
         """
         CONTRACT: isLeaf()
@@ -75,12 +61,8 @@ class Node:
         Postcondities:
           - True <=> node heeft geen kinderen
         """
-        return len(self.children) == 0
+        return len(self.children) == 0  #is een leaf als het geen kids heeft
 
-
-#------------------------------------------
-#---------- TWO THREE TREE CLASS ----------
-#------------------------------------------
 class TwoThreeTree:
     """
     ADT: TwoThreeTree (2-3 boom)
@@ -90,7 +72,7 @@ class TwoThreeTree:
       - Die searchkey haal je uit het item via getKey(item).
     """
 
-    #---------- INIT ----------
+
     def __init__(self, key_func=None):
         """
         CONTRACT: __init__(key_func=None)
@@ -104,10 +86,8 @@ class TwoThreeTree:
         Postcondities:
           - self.root == None
         """
-        self.root = None
-        self.key_func = key_func
+        self.root = None  #elke boom heeft een root
 
-    #---------- GET KEY ----------
     def _getKey(self, item):
         """
         CONTRACT: getKey(item)
@@ -122,11 +102,9 @@ class TwoThreeTree:
         Postcondities:
           - Returned key is vergelijkbaar met andere keys
         """
-        if self.key_func is None:
-            return item["key"]
-        return self.key_func(item)
+        return item["key"]
 
-    #---------- IS EMPTY? ----------
+
     def isEmpty(self):
         """
         CONTRACT: isEmpty()
@@ -137,7 +115,6 @@ class TwoThreeTree:
         """
         return self.root is None
 
-    #---------- RETRIEVE ----------
     def retrieveItem(self, searchKey):
         """
         CONTRACT: retrieveItem(searchKey)
@@ -155,30 +132,27 @@ class TwoThreeTree:
         Postcondities:
           - boom wordt niet aangepast
         """
-        cur = self.root
+        cur = self.root  #start bij root
 
-        #---------- AFDALEN TOT GELOKALISEERD ----------
-        while cur is not None:
-            #----- CHECK item 0 -----
-            k0 = self.getKey(cur.items[0])
+        while cur is not None:  #zolang er een node bestaat
+
+            k0 = self._getKey(cur.items[0])  #check de roots key
             if searchKey == k0:
-                return cur.items[0]["value"], True
+                return cur.items[0]["value"], True  #return
 
-            #----- CHECK item 1 (als 3-node) -----
-            if len(cur.items) == 2:
-                k1 = self.getKey(cur.items[1])
+            # check item 1 (als 3-node)
+            if len(cur.items) == 2:  #3 node
+                k1 = self._getKey(cur.items[1]) #2de elements key
                 if searchKey == k1:
                     return cur.items[1]["value"], True
 
-            #----- ALS LEAF EN NIET GEVONDEN: STOP -----
-            if cur.isLeaf():
+            if cur.isLeaf():  #als we een leaf tegenkomen en we vinden het niet, dan is het er niet
                 return None, False
 
-            #----- KIES JUISTE KIND (links/midden/rechts) -----
             if searchKey < k0:
                 # links van item0
                 cur = cur.children[0]
-            elif len(cur.items) == 1 or searchKey < self.getKey(cur.items[1]):
+            elif len(cur.items) == 1 or searchKey < self._getKey(cur.items[1]):
                 # tussen item0 en item1 (of rechts van item0 bij 2-node)
                 cur = cur.children[1]
             else:
@@ -187,8 +161,6 @@ class TwoThreeTree:
 
         return None, False
 
-    #---------- INSERT ----------
-    #DISCLAIMER: ChatGPT is gebruikt ter vervollediging van deze functie (vooral bij FASE 3 - het splitten)
     def insertItem(self, treeItem):
         """
         CONTRACT: insertItem(treeItem)
@@ -207,75 +179,62 @@ class TwoThreeTree:
           - bij False: boom is onveranderd
         """
 
-        #---------- FASE 0: DUPLICATE KEY SNEL BEREKENEN ----------
-        # (handig om later ook te printen bij debugging)
-        ins_key = self.getKey(treeItem)
+        ins_key = self._getKey(treeItem)  #key van het item dat we willen inserten
 
-        #---------- FASE 1: ALS BOOM LEEG IS -> ROOT MAKEN ----------
-        if self.root is None:
+        if self.root is None:  #geen boom => 1tje aanmaken
             self.root = Node(items=[treeItem], children=[])
             return True
 
-        #---------- FASE 1: AFDALEN ----------
+
         path = []  # bevat (ouderNode, genomenChildIndex)
-        cur = self.root
+        cur = self.root  #start afdalen bij root
 
         while True:
-            #----- DUPLICATE CHECK IN HUIDIGE NODE -----
+
             for it in cur.items:
-                if self.getKey(it) == ins_key:
-                    return False
+                if self._getKey(it) == ins_key:  #kijk in huidige node of de keys == zijn, dat zou niet mogen
+                    return False  #want inserten op een key die al bestaat is een issue
 
-            #----- STOP ALS WE IN LEAF ZIJN -----
             if cur.isLeaf():
-                break
+                break  #doorheen heel de boom=> inserten
 
-            #----- KIES KIND INDEX OP BASIS VAN KEYS IN NODE -----
-            k0 = self.getKey(cur.items[0])
-            if ins_key < k0:
+            k0 = self._getKey(cur.items[0])  #linker elements key
+            if ins_key < k0:  #ga nog een node nr links
                 idx = 0
-            elif len(cur.items) == 1 or ins_key < self.getKey(cur.items[1]):
-                idx = 1
+            elif len(cur.items) == 1 or ins_key < self._getKey(cur.items[1]):
+                idx = 1  #links aanhouden in Node
             else:
                 idx = 2
 
-            #----- PAD BIJHOUDEN (voor splits later) -----
             path.append((cur, idx))
             cur = cur.children[idx]
 
-        #---------- FASE 2: TOEVOEGEN IN LEAF ----------
-        cur.items.append(treeItem)
-        cur.items.sort(key=self.getKey)
+        cur.items.append(treeItem)  #item toevoegen
+        cur.items.sort(key=self._getKey)
 
-        #---------- FASE 3: SPLITTEN ALS 3 ITEMS ----------
         # Een 2-3 node mag max 2 items hebben.
         # Als we er 3 hebben: [a,b,c]
         # - b (mid) gaat omhoog
         # - a wordt linkerkind
         # - c wordt rechterkind
         while len(cur.items) == 3:
-            # (optioneel debug voor splits)
             # print("S", ins_key)
 
             left_item = cur.items[0]
             mid_item = cur.items[1]
             right_item = cur.items[2]
 
-            #----- MAAK 2 NIEUWE NODES -----
             left_node = Node(items=[left_item], children=[])
             right_node = Node(items=[right_item], children=[])
 
-            #----- ALS cur INTERN WAS: VERDEEL KINDEREN (4 -> 2 + 2) -----
             if not cur.isLeaf():
                 left_node.children = cur.children[:2]
                 right_node.children = cur.children[2:]
 
-            #----- ALS cur ROOT WAS: NIEUWE ROOT MAKEN -----
-            if not path:
-                self.root = Node(items=[mid_item], children=[left_node, right_node])
+            if not path: #geen path => curr was root
+                self.root = Node(items=[mid_item], children=[left_node, right_node])  #behoud root
                 return True
 
-            #----- ANDERS: MID ITEM NAAR PARENT PUSHEN -----
             parent, taken_idx = path.pop()
 
             # Vervang in parent 1 kind (cur) door 2 kinderen (left_node, right_node)
@@ -285,14 +244,13 @@ class TwoThreeTree:
 
             # Mid item bij parent.items steken en sorteren
             parent.items.append(mid_item)
-            parent.items.sort(key=self.getKey)
+            parent.items.sort(key=self._getKey)
 
             # Nu kan parent ook overflowen -> ga verder omhoog
             cur = parent
 
         return True
 
-    #---------- IN ORDER ----------
     def inorderTraverse(self, visit):
         """
         CONTRACT: inorderTraverse(visit)
@@ -308,7 +266,6 @@ class TwoThreeTree:
           - boom blijft onveranderd
         """
         def recursive(node):
-            #----- BASIS: lege node -----
             if node is None:
                 return
 
@@ -319,7 +276,7 @@ class TwoThreeTree:
                     visit(node.items[1]["value"])
                 return
 
-            #----- INTERN: children + items in inorder -----
+            #ga recursief door alle kids (inorder obv)
             recursive(node.children[0])
             visit(node.items[0]["value"])
             recursive(node.children[1])
@@ -330,7 +287,6 @@ class TwoThreeTree:
 
         recursive(self.root)
 
-    #---------- DELETE ----------
     #DISCLAIMER: ChatGPT is gebruikt ter vervollediging van deze functie (vooral bij het delete_rec gedeelte)
     def deleteItem(self, searchKey):
         """
@@ -358,7 +314,6 @@ class TwoThreeTree:
 
         deleted = False
 
-        #---------- HELPER: MIN ITEM IN SUBTREE ----------
         def min_item(node):
             """
             Geeft het item met kleinste key in deze subtree.
@@ -366,10 +321,9 @@ class TwoThreeTree:
             """
             cur = node
             while not cur.isLeaf():
-                cur = cur.children[0]
+                cur = cur.children[0]  #kleinste item uit boom
             return cur.items[0]
 
-        #---------- HELPER: FIX UNDERFLOW ----------
         def fix_underflow(parent, idx):
             """
             parent: interne node
@@ -380,12 +334,10 @@ class TwoThreeTree:
             """
             child = parent.children[idx]
 
-            left = parent.children[idx - 1] if idx - 1 >= 0 else None
+            left = parent.children[idx - 1] if idx - 1 >= 0 else None   #er is een links als index 1 of 2 was
             right = parent.children[idx + 1] if idx + 1 < len(parent.children) else None
 
-            #-----------------------------------------
-            # BORROW VAN LINKS (HERVERDELEN)
-            #-----------------------------------------
+            #vn links lenen
             if left is not None and len(left.items) == 2:
                 sep_index = idx - 1
                 down = parent.items[sep_index]   # separator uit parent gaat naar child
@@ -399,12 +351,9 @@ class TwoThreeTree:
                     moved = left.children.pop()
                     child.children.insert(0, moved)
 
-                # debug print: herverdeling + verwijderde key
                 return
 
-            #-----------------------------------------
-            # BORROW VAN RECHTS (HERVERDELEN)
-            #-----------------------------------------
+            #vn rechts lenen
             if right is not None and len(right.items) == 2:
                 sep_index = idx
                 down = parent.items[sep_index]   # separator uit parent gaat naar child
@@ -419,9 +368,7 @@ class TwoThreeTree:
 
                 return
 
-            #-----------------------------------------
-            # MERGE LEFT (SAMENVOEGEN)
-            #-----------------------------------------
+            #merge links
             if left is not None:
                 sep_index = idx - 1
                 sep_item = parent.items.pop(sep_index)
@@ -436,9 +383,7 @@ class TwoThreeTree:
 
                 return
 
-            #-----------------------------------------
-            # MERGE RIGHT (SAMENVOEGEN)
-            #-----------------------------------------
+            #merge rechts
             if right is not None:
                 sep_index = idx
                 sep_item = parent.items.pop(sep_index)
@@ -454,55 +399,49 @@ class TwoThreeTree:
 
                 return
 
-        #---------- RECURSIEVE DELETE ----------
         def delete_rec(node, key):
             nonlocal deleted
             if node is None:
                 return
 
-            #-----------------------------------------
-            # 1) KEY ZIT IN DEZE NODE?
-            #-----------------------------------------
             for i, it in enumerate(node.items):
-                if self.getKey(it) == key:
+                if self._getKey(it) == key:
                     deleted = True
 
-                    #---------------------------------
                     # CASE A: NODE IS LEAF -> DIRECT POP
                     # (geen herverdeling/samenvoeging nodig
                     #  als node nog 1 item overhoudt)
-                    #---------------------------------
+
                     if node.isLeaf():
                         node.items.pop(i)
                         return
 
-                    #---------------------------------
                     # CASE B: NODE IS INTERN
                     # - vervang item door successor
                     # - delete successor in rechter subtree
-                    #---------------------------------
+
                     succ = min_item(node.children[i + 1])
                     node.items[i] = succ
 
-                    delete_rec(node.children[i + 1], self.getKey(succ))
+                    delete_rec(node.children[i + 1], self._getKey(succ))
 
                     # underflow check op kind i+1
                     if len(node.children[i + 1].items) == 0:
                         fix_underflow(node, i + 1)
                     return
 
-            #-----------------------------------------
+
             # 2) KEY NIET IN NODE
             # - als leaf: stop (niet gevonden)
             # - anders: daal af naar juiste kind
-            #-----------------------------------------
+
             if node.isLeaf():
                 return
 
-            k0 = self.getKey(node.items[0])
+            k0 = self._getKey(node.items[0])
             if key < k0:
                 idx = 0
-            elif len(node.items) == 1 or key < self.getKey(node.items[1]):
+            elif len(node.items) == 1 or key < self._getKey(node.items[1]):
                 idx = 1
             else:
                 idx = 2
@@ -513,10 +452,10 @@ class TwoThreeTree:
             if len(node.children[idx].items) == 0:
                 fix_underflow(node, idx)
 
-        #---------- START DELETE ----------
+
         delete_rec(self.root, searchKey)
 
-        #---------- ROOT FIX ----------
+
         # root mag niet leeg blijven met kinderen
         if self.root is not None and len(self.root.items) == 0:
             if self.root.isLeaf():
@@ -535,10 +474,11 @@ class TwoThreeTreeTable:
         return self.tree.isEmpty()
 
     def tableLength(self):
-        counter = 0
-        for i in self.tree.inorderTraverse():
-            counter += 1
-        return counter
+        count = [0]
+        def increment(val):
+            count[0] += 1
+        self.tree.inorderTraverse(increment)
+        return count[0]
 
     def tableInsert(self, item):
         return self.tree.insertItem(item)
