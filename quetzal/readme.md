@@ -6,6 +6,10 @@ oefengids voor examenvragen: hij legt uit hoe het systeem in elkaar zit, en
 werkt twee typische vraagtypes volledig uit stap voor stap — als je op het
 examen een gelijkaardige vraag krijgt, kun je dit stappenplan hergebruiken.
 
+> Deze readme (en de code erin) is enkel voor jou om vooraf mee te oefenen —
+> ze staat expres niet als comments in de codebase zelf, zodat de code op
+> het examen niet zomaar het antwoord voorkauwt.
+
 ## 1. Architectuuroverzicht
 
 | Bestand | Verantwoordelijkheid |
@@ -85,7 +89,7 @@ class Gebruiker:
         self.saldo = saldo
 ```
 
-En in `app.py`, `_verwerk_initialisatie` (regel 137-141), de `"gebruiker"`-tak:
+En in `app.py`, `_verwerk_initialisatie`, de `"gebruiker"`-tak:
 
 ```python
 elif command == "gebruiker":
@@ -97,9 +101,9 @@ elif command == "gebruiker":
 ```
 
 **1b. Bestellen verlaagt het saldo; schulden blokkeren nieuwe bestellingen.**
-In `_verwerk_bestel_instructie` (regel 213-233) staat al precies dit patroon
-voor stock ("niet beschikbaar? → `return`, instructie genegeerd") — dezelfde
-aanpak voor saldo, vóór de bestaande voorraadcheck:
+In `_verwerk_bestel_instructie` staat al precies dit patroon voor stock
+("niet beschikbaar? → `return`, instructie genegeerd") — dezelfde aanpak
+voor saldo, vóór de bestaande voorraadcheck:
 
 ```python
 def _verwerk_bestel_instructie(self, args, new_orders_workloads):
@@ -127,16 +131,16 @@ def _verwerk_bestel_instructie(self, args, new_orders_workloads):
     ...  # rest ongewijzigd
 ```
 
-`Chocolademelk.bereken_prijs()` (regel 30-40 in `Chocolademelk.py`) is nu al
-aanwezig maar wordt nergens aangeroepen — precies zo'n "ongebruikte methode"
-is vaak een hint dat de opdracht die kant op wil.
+`Chocolademelk.bereken_prijs()` is nu al aanwezig maar wordt nergens
+aangeroepen — precies zo'n "ongebruikte methode" is vaak een hint dat de
+opdracht die kant op wil.
 
 ### Deelpunt 2 — extra scriptinstructie `T saldo GEBRUIKER_EMAIL SALDO`
 
-`_verwerk_script` (regel 169-185) verzamelt nu al élke instructie na `start`
-als een generiek `(commando, args)`-paar, ongeacht welk commando het is — daar
-moet dus niets aan veranderen. Enkel de dispatch in `_simuleer` (regel
-200-204) en een nieuwe handler-methode:
+`_verwerk_script` verzamelt nu al élke instructie na `start` als een
+generiek `(commando, args)`-paar, ongeacht welk commando het is — daar moet
+dus niets aan veranderen. Enkel de dispatch in `_simuleer` en een nieuwe
+handler-methode:
 
 ```python
 def _simuleer(self, duur, script_instructies):
@@ -160,8 +164,8 @@ def _verwerk_saldo_instructie(self, args):
 
 ### Deelpunt 3 — extra kolommen in de log
 
-Dit is letterlijk het bestaande werknemer-kolommen-patroon (regel 305-315 in
-`_generate_log_row`, regel 351-354 in `_bouw_html`), maar dan voor
+Dit is letterlijk het bestaande werknemer-kolommen-patroon (`worker_log` in
+`_generate_log_row`, de werknemer-koppen in `_bouw_html`), maar dan voor
 `gebruiker_tabel`:
 
 ```python

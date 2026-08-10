@@ -1,3 +1,12 @@
+# ============================================================================
+# PRESTATIE.PY — hier vind je: een tegenhouder van "hoeveel bestellingen
+# heeft deze werknemer al afgewerkt". Zoeksleutel (self.key) = werknemer_id
+# (dus één Prestatie-object per werknemer, opgezocht via prestatie_tabel).
+#
+# Gebruikt in app.py::_generate_log_row om de "afgewerkt"-waarde te tonen
+# in de werknemer-kolommen van de log ("credits | afgewerkt").
+# ============================================================================
+
 # ADT Prestatie
 # Houdt bij hoeveel bestellingen een werknemer al heeft afgewerkt.
 # Zoeksleutel: id van de werknemer
@@ -14,5 +23,5 @@ class Prestatie:
         :param aantal_afgewerkt: Aantal reeds afgewerkte bestellingen
         :postconditie: Een nieuwe prestatie-teller is aangemaakt
         """
-        self.key = werknemer_id
-        self.aantal_afgewerkt = aantal_afgewerkt
+        self.key = werknemer_id  # zoeksleutel voor prestatie_tabel (BST): matcht Werknemer.id
+        self.aantal_afgewerkt = aantal_afgewerkt  # teller, wordt verhoogd in App._verwerk_progressie telkens een werknemer klaar is
