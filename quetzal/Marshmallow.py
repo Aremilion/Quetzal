@@ -13,4 +13,4 @@ class Marshmallow(Item):
         :param vervaldatum: Vervaldatum van het product
         :postconditie: Een nieuwe marshmallow portie is aangemaakt met prijs 0.75 EUR
         """
-        super().__init__(id, vervaldatum, 0.75)
+        super().__init__(id, vervaldatum, 0.75, "marshmallow")

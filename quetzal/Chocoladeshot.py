@@ -19,5 +19,8 @@ class Chocoladeshot(Item):
         chocolade_type 'wit' of 'melk') zou je hier een extra parameter
         (bv. `light: bool`) en een validatie op chocolade_type toevoegen.
         """
-        super().__init__(id, vervaldatum, prijs)
+        # chocolade_type IS de `soort` van dit Item (zie Item.py): er is geen
+        # aparte Wit/Melk/Bruin/Zwart-klasse, één Chocoladeshot-klasse dekt
+        # alle vier de kleuren via deze parameter.
+        super().__init__(id, vervaldatum, prijs, chocolade_type)
         self.chocolade_type = chocolade_type

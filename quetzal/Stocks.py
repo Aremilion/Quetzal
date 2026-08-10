@@ -3,10 +3,7 @@
 # Gebruikt tabellen van objecten, geen tellers
 
 from quetzal.adt import StockTabel
-from quetzal.Chocoladeshot import Chocoladeshot
-from quetzal.Honing import Honing
-from quetzal.Marshmallow import Marshmallow
-from quetzal.Chilipeper import Chilipeper
+from quetzal.constants import CHOCOLADE_TYPES, TOPPING_TYPES
 
 
 class Stock:
@@ -18,69 +15,87 @@ class Stock:
 
     def __init__(self):
         """
-        Initialiseer een nieuwe stock
+        Initialiseer een nieuwe stock: één lege tabel per ingrediëntnaam uit
+        constants.py (CHOCOLADE_TYPES gebruikt SHOT_TABEL_KLASSE, TOPPING_TYPES
+        gebruikt TOPPING_TABEL_KLASSE).
+
         :postconditie: Alle voorraden zijn geïnitialiseerd als lege bomen
+
+        Nieuw ingrediënt toevoegen? Hier hoeft NIETS aangepast te worden: zet
+        de naam gewoon in constants.py (zie readme.md) en er verschijnt hier
+        automatisch een tabel voor.
         """
-        self.wit = self.SHOT_TABEL_KLASSE()
-        self.melk = self.SHOT_TABEL_KLASSE()
-        self.bruin = self.SHOT_TABEL_KLASSE()
-        self.zwart = self.SHOT_TABEL_KLASSE()
-        self.honing = self.TOPPING_TABEL_KLASSE()
-        self.marshmallows = self.TOPPING_TABEL_KLASSE()
-        self.chilipepers = self.TOPPING_TABEL_KLASSE()
+        self._tabellen = {}
+        for naam in CHOCOLADE_TYPES:
+            self._tabellen[naam] = self.SHOT_TABEL_KLASSE()
+        for naam in TOPPING_TYPES:
+            self._tabellen[naam] = self.TOPPING_TABEL_KLASSE()
 
     def voeg_toe(self, item):
         """
-        Voeg een item toe aan de juiste stock
+        Voeg één item toe aan de tabel die bij `item.soort` hoort.
+
+        :param item: een Item-object (Chocoladeshot, Honing, Marshmallow, Chilipeper, ...)
+
+        Precondities:
+        - item is niet None en item.soort is een geldige ingrediëntnaam (zie constants.py)
+
+        Postcondities:
+        - het object zit in de juiste tabel
+
+        Werkt voor élk Item-subtype zonder isinstance-checks: elk Item kent
+        zijn eigen `soort` (zie Item.py), dus een nieuw ingrediënt-type moet
+        hier niet apart vermeld worden.
         """
         if item is None:
             raise ValueError("Item kan niet None zijn")
-
-        if isinstance(item, Chocoladeshot):
-            tree = self._get_tree_for_name(item.chocolade_type)
-            if tree:
-                tree.tableInsert(item)
-        elif isinstance(item, Honing):
-            self.honing.tableInsert(item)
-        elif isinstance(item, Marshmallow):
-            self.marshmallows.tableInsert(item)
-        elif isinstance(item, Chilipeper):
-            self.chilipepers.tableInsert(item)
-        else:
-            raise ValueError(f"Onbekend item type: {type(item)}")
+        if item.soort not in self._tabellen:
+            raise ValueError(f"Onbekend ingrediënt: {item.soort}")
+        self._tabellen[item.soort].tableInsert(item)
 
     def heeft_voorraad(self, ingredient_naam):
-        """Checkt of er minstens één item van dit type in stock is."""
-        tree = self._get_tree_for_name(ingredient_naam)
-        return tree and not tree.tableIsEmpty()
+        """
+        Controleert of er minstens 1 object beschikbaar is van de gegeven soort.
+
+        :param ingredient_naam: string, bv. "wit" of "honing"
+        :return: True als er minstens 1 object in de tabel zit, anders False
+        """
+        return not self._tabellen[ingredient_naam].tableIsEmpty()
 
     def neem_eerste(self, ingredient_naam):
-        """Haalt het item met het laagste ID (oudste) uit de stock voor dit type."""
-        tree = self._get_tree_for_name(ingredient_naam)
-        if tree and not tree.tableIsEmpty():
-            # Het tabel-contract heeft geen 'getMin': we lopen in-order
-            # (op ID, dus oplopend) en onthouden enkel het eerste resultaat.
-            target_item = [None]
-            def vind_eerste(item):
-                if target_item[0] is None:
-                    target_item[0] = item
+        """
+        Haalt het item met het laagste ID (oudste) uit de stock voor dit type.
 
-            tree.traverseTable(vind_eerste)
+        :param ingredient_naam: string
+        :return: het verwijderde object, of None als de tabel leeg is
+        """
+        tabel = self._tabellen[ingredient_naam]
+        if tabel.tableIsEmpty():
+            return None
 
-            if target_item[0]:
-                tree.tableDelete(target_item[0].id)
-                return target_item[0]
+        # Het tabel-contract heeft geen 'getMin': we lopen in-order
+        # (op ID, dus oplopend) en onthouden enkel het eerste resultaat.
+        target_item = [None]
+
+        def vind_eerste(item):
+            if target_item[0] is None:
+                target_item[0] = item
+
+        tabel.traverseTable(vind_eerste)
+
+        if target_item[0]:
+            tabel.tableDelete(target_item[0].id)
+            return target_item[0]
         return None
 
-    def _get_tree_for_name(self, name):
-        """Geeft de juiste stock-tabel terug op basis van de naam uit het script."""
-        tabellen = {
-            "wit": self.wit,
-            "melk": self.melk,
-            "bruin": self.bruin,
-            "zwart": self.zwart,
-            "honing": self.honing,
-            "marshmallow": self.marshmallows,
-            "chilipeper": self.chilipepers,
-        }
-        return tabellen.get(name)
+    def get_tabel(self, ingredient_naam):
+        """
+        Geeft de tabel terug die hoort bij een ingrediëntnaam.
+
+        :param ingredient_naam: string, bv. "wit" of "honing"
+        :return: de tabel voor dat ingrediënt
+
+        Gebruikt door app.py om de stock-kolommen van de log te vullen, en
+        door get_honing_stock_tabel() (nodig voor de tests).
+        """
+        return self._tabellen[ingredient_naam]

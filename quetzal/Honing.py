@@ -13,4 +13,4 @@ class Honing(Item):
         :param vervaldatum: Vervaldatum van het product
         :postconditie: Een nieuwe honing portie is aangemaakt met prijs 0.50 EUR
         """
-        super().__init__(id, vervaldatum, 0.5)
+        super().__init__(id, vervaldatum, 0.5, "honing")

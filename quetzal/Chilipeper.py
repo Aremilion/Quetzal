@@ -13,4 +13,4 @@ class Chilipeper(Item):
         :param vervaldatum: Vervaldatum van het product
         :postconditie: Een nieuwe chilipeper portie is aangemaakt met prijs 0.25 EUR
         """
-        super().__init__(id, vervaldatum, 0.25)
+        super().__init__(id, vervaldatum, 0.25, "chilipeper")

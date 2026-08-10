@@ -24,7 +24,7 @@
 #     het item zelf.
 
 from quetzal.adt import StandaardTabel, Stack, Queue
-from quetzal.constants import ALLE_INGREDIENT_TYPES
+from quetzal.constants import ALLE_INGREDIENT_TYPES, TOPPING_TYPES
 from quetzal.Stocks import Stock
 from quetzal.Prestatie import Prestatie
 from quetzal.Chocoladeshot import Chocoladeshot
@@ -35,6 +35,16 @@ from quetzal.Gebruiker import Gebruiker
 from quetzal.Werknemer import Werknemer
 from quetzal.Chocolademelk import Chocolademelk
 from quetzal.Bestelling import Bestelling
+
+# Welke Item-klasse hoort bij welke topping-naam uit TOPPING_TYPES
+# (constants.py). _maak_topping() gebruikt dit om het juiste object aan te
+# maken zonder een if/elif per toppingnaam. Nieuwe topping toevoegen? Voeg de
+# naam toe aan TOPPING_TYPES en zet hier de klasse erbij (zie readme.md).
+TOPPING_KLASSEN = {
+    "honing": Honing,
+    "marshmallow": Marshmallow,
+    "chilipeper": Chilipeper,
+}
 
 
 class App:
@@ -88,7 +98,7 @@ class App:
         return self.bestelling_queue
 
     def get_honing_stock_tabel(self):
-        return self.stock.honing
+        return self.stock.get_tabel("honing")
 
     # ------------------------------------------------------------------
     # Fase 1: initialisatiedeel van het script (voor "start")
@@ -120,7 +130,7 @@ class App:
                 type_shot, aantal = parts[1], int(parts[2])
                 datum = f"{parts[3]}-{parts[4]}-{parts[5]}"
                 self._maak_chocoladeshots(type_shot, aantal, datum)
-            elif command in ("honing", "marshmallow", "chilipeper"):
+            elif command in TOPPING_TYPES:
                 aantal = int(parts[1])
                 datum = f"{parts[2]}-{parts[3]}-{parts[4]}"
                 self._maak_topping(command, aantal, datum)
@@ -146,16 +156,11 @@ class App:
             self.stock.voeg_toe(Chocoladeshot(self._shot_id, chocolade_type, datum, 1.0))
 
     def _maak_topping(self, topping_type, aantal, datum):
-        """Voegt `aantal` toppings (honing/marshmallow/chilipeper) toe aan de stock."""
+        """Voegt `aantal` toppings toe aan de stock, via TOPPING_KLASSEN."""
+        klasse = TOPPING_KLASSEN[topping_type]
         for _ in range(aantal):
             self._topping_id += 1
-            if topping_type == "honing":
-                item = Honing(self._topping_id, datum)
-            elif topping_type == "marshmallow":
-                item = Marshmallow(self._topping_id, datum)
-            else:
-                item = Chilipeper(self._topping_id, datum)
-            self.stock.voeg_toe(item)
+            self.stock.voeg_toe(klasse(self._topping_id, datum))
 
     # ------------------------------------------------------------------
     # Fase 2: scriptdeel van het invoerbestand (na "start")
@@ -324,11 +329,10 @@ class App:
             self.bestelling_queue.enqueue(item_res[0])
         row += f"<td>{' '.join(queue_vals)}</td>"
 
-        # Stock
+        # Stock: één kolom per naam in ALLE_INGREDIENT_TYPES (constants.py),
+        # in dezelfde volgorde als de header in _bouw_html hieronder.
         for ingr in ALLE_INGREDIENT_TYPES:
-            tree = self.stock._get_tree_for_name(ingr)
-            count = tree.tableLength() if tree else 0
-            row += f"<td>{count}</td>"
+            row += f"<td>{self.stock.get_tabel(ingr).tableLength()}</td>"
 
         row += "</tr>\n"
         return row
@@ -338,7 +342,10 @@ class App:
 
         css = "<head><style>body{font-family:monospace;color:#0f172a;}table{border-collapse:collapse;}td{border:1px solid #0f172a;white-space:nowrap;padding:0.25em 0.5em;font-size:0.8em;}tr{background-color:#f1f5f9;}th{background-color:#cbd5e1;border:1px solid #0f172a;white-space:nowrap;padding:0.25em 0.5em;font-size:1em;}</style></head>\n"
         html = css + "<body><table>\n"
-        html += f'<tr><th rowspan="2">Tijdstip</th><th colspan="{worker_count + 1}">Werknemers</th><th colspan="2">Bestellingen</th><th colspan="7">Stock</th></tr>\n'
+        # Stock-colspan volgt ALLE_INGREDIENT_TYPES i.p.v. een vast getal, zodat
+        # een nieuw ingrediënt (toegevoegd in constants.py) hier niet ook nog
+        # apart geteld moet worden.
+        html += f'<tr><th rowspan="2">Tijdstip</th><th colspan="{worker_count + 1}">Werknemers</th><th colspan="2">Bestellingen</th><th colspan="{len(ALLE_INGREDIENT_TYPES)}">Stock</th></tr>\n'
         html += '<tr><th>Stack</th>'
 
         worker_names = []
@@ -347,7 +354,10 @@ class App:
             html += f"<th>{name}</th>"
 
         html += "<th>Nieuw</th><th>Queue</th>"
-        html += "<th>wit</th><th>melk</th><th>bruin</th><th>zwart</th><th>honing</th><th>marshmallow</th><th>chilipeper</th></tr>\n"
+        # Kolomkoppen in dezelfde volgorde als de stock-cellen in _generate_log_row.
+        for ingr in ALLE_INGREDIENT_TYPES:
+            html += f"<th>{ingr}</th>"
+        html += "</tr>\n"
         html += "".join(log_rows)
         html += "</table></body>"
         return html
