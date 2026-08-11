@@ -31,17 +31,12 @@ class Bestelling:
         # Zoeksleutel voor bestelling_tabel (BST): sorteert op id.
         return self.id
 
-    # ------------------------------------------------------------------
-    # markeer_afgehaald — zet de status om (momenteel nergens aangeroepen
-    # vanuit app.py; beschikbaar voor een uitbreiding die "afhalen" simuleert).
-    # ------------------------------------------------------------------
+    #staat er enkel voor het contract, word niet gebruikt
     def markeer_afgehaald(self):
         """
         Markeer de bestelling als afgehaald
         :postconditie: self.afgehaald = True
         """
-        # # print(f"Bestelling {self.id}: gemarkeerd als afgehaald")
-        self.afgehaald = True
 
     # ------------------------------------------------------------------
     # bereken_workload — delegeert naar Chocolademelk.bereken_workload().
