@@ -42,19 +42,3 @@ class Bestelling:
         """
         # # print(f"Bestelling {self.id}: gemarkeerd als afgehaald")
         self.afgehaald = True
-
-    # ------------------------------------------------------------------
-    # bereken_workload — delegeert naar Chocolademelk.bereken_workload().
-    # LET OP: app.py roept in de praktijk rechtstreeks choco.bereken_workload()
-    # aan (zie App._verwerk_bestel_instructie) in plaats van via deze methode.
-    # ------------------------------------------------------------------
-    def bereken_workload(self, chocolademelk):
-        """
-        Bereken de workload van deze bestelling
-
-        :param chocolademelk: Het bijhorende Chocolademelk object
-        :return: int - aantal credits nodig
-        :preconditie: chocolademelk is niet None
-        """
-        # # print(f"Bestelling {self.id}: bereken workload")
-        return chocolademelk.bereken_workload()
