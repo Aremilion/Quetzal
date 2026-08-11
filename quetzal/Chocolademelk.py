@@ -3,9 +3,6 @@
 # bestelling vormt. Wordt opgebouwd in App._verwerk_bestel_instructie: één
 # Chocolademelk per bestel-instructie, gevuld met de items die uit de stock
 # gehaald worden (self.stock.neem_eerste(...) per gevraagd ingrediënt).
-#
-# bereken_prijs() bestaat al maar wordt momenteel NERGENS aangeroepen vanuit
-# app.py (er wordt nu alleen met workload gerekend, niet met prijs).
 # ============================================================================
 
 # ADT Chocolademelk
@@ -28,8 +25,6 @@ class Chocolademelk:
 
     # ------------------------------------------------------------------
     # voeg_toe — één ingrediënt (Item-object) aan deze bestelling hangen.
-    # Aanroepplek: App._verwerk_bestel_instructie, één keer per gevraagd
-    # ingrediënt (na self.stock.neem_eerste(name)).
     # ------------------------------------------------------------------
     def voeg_toe(self, item):
         """
@@ -44,7 +39,6 @@ class Chocolademelk:
 
     # ------------------------------------------------------------------
     # bereken_prijs — basisprijs + som van de prijzen van alle toevoegingen.
-    # Nog ongebruikt in app.py.
     # ------------------------------------------------------------------
     def bereken_prijs(self):
         """
@@ -58,12 +52,6 @@ class Chocolademelk:
             prijs += item.prijs  # elk Item kent zijn eigen prijs (zie Item.py)
         return prijs
 
-    # ------------------------------------------------------------------
-    # bereken_workload — bepaalt hoeveel credits een werknemer nodig heeft.
-    # Aanroepplek: App._verwerk_bestel_instructie (workload = choco.bereken_workload()),
-    # gebruikt om de bestelling in de queue te steken en later te verdelen
-    # over werknemers (zie App._verwerk_progressie / Werknemer.ontvang_bestelling).
-    # ------------------------------------------------------------------
     def bereken_workload(self):
         """
         Bereken het aantal credits nodig om deze chocolademelk te maken

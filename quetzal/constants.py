@@ -6,18 +6,14 @@
 #   - Stocks.py            -> bouwt op basis hiervan zijn tabellen (Stock.__init__)
 #   - app.py                -> herkent instructies ("is dit commando een topping?")
 #                              en bouwt de stock-kolommen van de log (header + data)
-#
-# NIEUW INGREDIËNT TOEVOEGEN? Begin hier. Zie readme.md, sectie "Nieuw item
-# toevoegen aan de winkel" voor het volledige stappenplan (dit bestand is
-# daar stap 1 van).
 # ============================================================================
 
-# De 4 kleuren chocoladeshot. Er is geen aparte klasse per kleur (zie
-# Chocoladeshot.py) — de kleur is gewoon een string-parameter.
+# De 4 kleuren chocoladeshot. Er is geen aparte klasse per kleur
+# de kleur is gewoon een string-parameter.
 CHOCOLADE_TYPES = ["wit", "melk", "bruin", "zwart"]
 
 # De 3 toppings. Elke naam hier moet een bijhorende klasse hebben in
-# app.py::TOPPING_KLASSEN (zie app.py, bovenaan het bestand) zodat de
+# app.py::TOPPING_KLASSEN zodat de
 # instructie-verwerking weet welk Item-object aangemaakt moet worden.
 TOPPING_TYPES = ["honing", "marshmallow", "chilipeper"]
 

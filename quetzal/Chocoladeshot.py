@@ -3,9 +3,6 @@
 # chocoladeshot (wit/melk/bruin/zwart). ÉÉN klasse voor alle 4 kleuren
 # (in tegenstelling tot de toppings, die elk hun eigen bestand hebben) —
 # de kleur wordt gewoon als parameter meegegeven.
-#
-# NIEUWE CHOCOLADEKLEUR TOEVOEGEN (bv. "goud")? Enkel constants.py::
-# CHOCOLADE_TYPES aanpassen, deze klasse hoeft niet aangepast te worden.
 # ============================================================================
 
 # ADT Chocoladeshot

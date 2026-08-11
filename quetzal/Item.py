@@ -3,8 +3,7 @@
 #
 # Chocoladeshot, Honing, Marshmallow en Chilipeper (elk in hun eigen bestand)
 # erven allemaal van Item. Zij vullen in hun __init__ enkel prijs + soort in
-# en roepen verder gewoon super().__init__(...) aan — zie die bestanden voor
-# het kopieer-patroon als je een nieuw ingrediënt-type toevoegt.
+# en roepen verder gewoon super().__init__(...) aan
 #
 # NIEUW ATTRIBUUT NODIG OP ELK INGREDIËNT (bv. een kortingspercentage)? Voeg
 # het hier toe in Item.__init__, dan erven alle subklassen het automatisch.

@@ -1,12 +1,5 @@
 # ============================================================================
 # HONING.PY — hier vind je: het Item-type "honing" (een topping).
-#
-# Dit is het KOPIEER-PATROON voor een nieuw topping-type: maak een nieuw
-# bestand, erf van Item, en vul in __init__ enkel de vaste prijs + je eigen
-# soort-naam in via super().__init__(id, vervaldatum, prijs, "jouw_naam").
-# Zie ook Marshmallow.py / Chilipeper.py voor exact hetzelfde patroon, en
-# readme.md sectie "Nieuw item toevoegen aan de winkel" voor de volledige
-# checklist (constants.py + app.py::TOPPING_KLASSEN moeten ook aangepast).
 # ============================================================================
 
 # ADT Honing

@@ -2,10 +2,6 @@
 # GEBRUIKER.PY — hier vind je: het domeinobject voor een klant van de winkel.
 # Zoeksleutel (self.key) = email -> bepaalt de sorteervolgorde wanneer
 # gebruiker_tabel doorlopen wordt (bv. voor een kolom per gebruiker in de log).
-#
-# NIEUW ATTRIBUUT PER GEBRUIKER NODIG? Voeg het hier toe als
-# constructor-parameter met een default-waarde, en pas de aanroep in
-# app.py::_verwerk_initialisatie (de "gebruiker"-tak) aan.
 # ============================================================================
 
 # ADT Gebruiker
@@ -33,11 +29,8 @@ class Gebruiker:
         self.key = email  # zoeksleutel voor gebruiker_tabel (BST): bepaalt de in-order (= gesorteerde) volgorde
 
     # ------------------------------------------------------------------
-    # bestel — bouwt een Bestelling-object voor deze gebruiker.
-    # LET OP: app.py roept dit momenteel NIET aan — de echte bestelverwerking
-    # (App._verwerk_bestel_instructie) maakt de Bestelling rechtstreeks aan
-    # met een oplopende _bestelling_id, niet via deze methode. Deze methode
-    # is dus vooral hier als voorbeeld/contract, geen actief pad.
+    # deze functie is er puur om volledig te zijn in contracten, wordt
+    # nergens gebruikt;
     # ------------------------------------------------------------------
     def bestel(self, chocolademelk, tijdstip):
         """
