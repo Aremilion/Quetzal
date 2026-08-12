@@ -1,7 +1,6 @@
 # ============================================================================
 # CHILIPEPER.PY — hier vind je: het Item-type "chilipeper" (een topping).
-# Zelfde patroon als Honing.py — zie dat bestand voor de uitgebreide uitleg
-# per regel als je dit kopieert voor een nieuw topping-type.
+# Zelfde patroon als Honing.py
 # ============================================================================
 
 # ADT Chilipeper

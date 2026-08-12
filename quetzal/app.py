@@ -3,10 +3,6 @@
 # van de chocolademelk-bar tijdstip per tijdstip. Het resultaat is een
 # HTML-log (één rij per tijdstip, kolommen per werknemer/bestelling/stock).
 #
-# SNELGIDS — zoek de bijhorende sectie-header (====) hieronder:
-#   App.__init__              -> alle datastructuren aanmaken (lege staat)
-#   App.run                   -> instapmethode, roept de 3 fases hieronder op
-#   App.get_*                 -> geeft interne datastructuren terug (voor tests)
 #   FASE 1  _verwerk_initialisatie, _maak_chocoladeshots, _maak_topping
 #            -> alles VOOR "start": ingrediënten/gebruikers/werknemers inlezen
 #   FASE 2  _verwerk_script
@@ -17,35 +13,6 @@
 #            -> de eigenlijke simulatie, tijdstip per tijdstip
 #   HTML-LOG  _generate_log_row, _bouw_html
 #            -> zet de opgebouwde toestand om in de uiteindelijke HTML-tabel
-#
-# Overzicht van het invoerformaat (zie scenarios/*.txt voor voorbeelden):
-#   Initialisatiedeel (voor "start <duur>"):
-#     shot <type> <aantal> <jaar> <maand> <dag>
-#     honing|marshmallow|chilipeper <aantal> <jaar> <maand> <dag>
-#     gebruiker <voornaam> <achternaam> <email>
-#     werknemer <voornaam> <achternaam> <workload>
-#     start <duur>
-#   Scriptdeel (na "start"), telkens voorafgegaan door een tijdstip <T>:
-#     T bestel <email> <ingrediënt>... <jaar> <maand> <dag> <uur> <minuut>
-#     T stock shot <type> <aantal> <jaar> <maand> <dag>
-#     T stock honing|marshmallow|chilipeper <aantal> <jaar> <maand> <dag>
-#
-# Wegwijzer voor typische aanpassingen (zie ook readme.md):
-#   - Nieuw invoerveld/instructie? Kijk of het VOOR of NA "start" hoort, en
-#     pas FASE 1 (_verwerk_initialisatie) of FASE 3 (dispatch in _simuleer +
-#     nieuwe _verwerk_..._instructie-methode) aan. _verwerk_script (fase 2)
-#     hoeft bijna nooit aangepast te worden, want die is generiek.
-#   - Bestellingen bewaren op gebruikers-id ipv bestelling-id:
-#     zie `_registreer_afgewerkte_bestelling` hieronder.
-#   - Een andere boomimplementatie (bv. AVL) voor de chocoladeshots:
-#     zie SHOT_TABEL_KLASSE in quetzal/Stocks.py.
-#   - Een nieuw soort item in het invoerformaat (bv. "light" chocoladeshots):
-#     zie `_maak_chocoladeshots` / `_verwerk_stock_instructie` hieronder voor
-#     waar de instructies geparsed worden, en quetzal/Chocoladeshot.py voor
-#     het item zelf.
-#   - Extra kolom(men) in de log: kopieer het werknemer-kolompatroon in
-#     `_generate_log_row` (nonlocal row + traverseTable) en `_bouw_html`
-#     (colspan + kopnamen via diezelfde traverseTable).
 # ============================================================================
 
 from quetzal.adt import StandaardTabel, Stack, Queue                       # welke boom/stack/queue-implementatie (zie adt.py)
@@ -65,8 +32,6 @@ from quetzal.Bestelling import Bestelling                                  # dom
 # TOPPING_KLASSEN — welke Item-klasse hoort bij welke topping-naam uit
 # TOPPING_TYPES (constants.py). _maak_topping() gebruikt dit om het juiste
 # object aan te maken zonder een if/elif per toppingnaam.
-# NIEUWE TOPPING TOEVOEGEN? Voeg de naam toe aan constants.py::TOPPING_TYPES
-# EN voeg hier de klasse toe (zie readme.md, sectie "Nieuw item toevoegen").
 # ----------------------------------------------------------------------------
 TOPPING_KLASSEN = {
     "honing": Honing,            # naam uit het invoerformaat -> klasse
@@ -95,7 +60,6 @@ class App:
         self._bestelling_id = 0    # teller voor Bestelling.id (en Chocolademelk.id, ze delen dezelfde teller)
 
         # ADT Tabellen (Trees) — telkens StandaardTabel (zie adt.py), gevuld
-        # en opgezocht via tableInsert/tableRetrieve/tableDelete/traverseTable.
         self.gebruiker_tabel = StandaardTabel()    # Zoeksleutel: email
         self.werknemer_tabel = StandaardTabel()    # Zoeksleutel: id
         self.prestatie_tabel = StandaardTabel()    # Zoeksleutel: id van werknemer
@@ -108,14 +72,9 @@ class App:
         # Systeem onderdelen
         self.stock = Stock()   # alle voorraad (chocoladeshots + toppings), zie Stocks.py
 
-    # ------------------------------------------------------------------
-    # Publieke API
-    # ------------------------------------------------------------------
-
     # ==========================================================================
     # run — INSTAPMETHODE. Voert het volledige script in 3 fases uit en geeft
-    # de kant-en-klare HTML-log terug. Wordt door tests/*.py en run_parser.py
-    # aangeroepen als: App().run(invoer_string).
+    # de kant-en-klare HTML-log terug.
     # ==========================================================================
     def run(self, invoer):
         """
@@ -134,7 +93,6 @@ class App:
         return self._bouw_html(log_rows)
 
     # --- Onderstaande get_*-methodes geven interne datastructuren terug.
-    # --- Gebruikt door tests/test_project.py en tests/test_functionaliteit.py
     # --- om te checken dat de interne toestand (identiteit van het object)
     # --- niet verandert tussen vóór en na run().
     def get_werknemer_tabel(self):
@@ -225,9 +183,7 @@ class App:
 
     # ==========================================================================
     # _maak_topping — voegt `aantal` toppings van één soort toe aan de stock,
-    # via de TOPPING_KLASSEN-registry hierboven. Aanroepplekken:
-    # _verwerk_initialisatie (bv. "honing ...") EN _verwerk_stock_instructie
-    # ("T stock honing ..." tijdens de simulatie).
+    # via de TOPPING_KLASSEN-registry hierboven.
     # ==========================================================================
     def _maak_topping(self, topping_type, aantal, datum):
         """Voegt `aantal` toppings toe aan de stock, via TOPPING_KLASSEN."""
@@ -292,7 +248,6 @@ class App:
                     self._verwerk_bestel_instructie(args, new_orders_workloads)
                 elif command == "stock":
                     self._verwerk_stock_instructie(args)
-                # <- een nieuwe instructie komt hier als extra elif-tak bij
 
             if t > 0:
                 self._verwerk_progressie()    # werknemers laten werken; t=0 is de beginstaat, daar wordt nog niet gewerkt
@@ -303,10 +258,8 @@ class App:
 
     # ==========================================================================
     # _verwerk_bestel_instructie — verwerkt "T bestel <email> <ingr>... <datum>".
-    # Volgorde van checks (beide kunnen de instructie doen NEGEREN, zoals de
-    # opdracht vereist bij een tekort): 1) bestaat de gebruiker? 2) is er
-    # voorraad? Pas hierna aan als je een EXTRA voorwaarde nodig hebt om een
-    # bestelling te weigeren.
+    # weigert een bestel instructie als gebruiker niet bestaat of ingredient niet in stock is.
+    # volgorde van weigeren is belangrijk => nieuwe weigering(bv saldo<0) => check NA de huidige checks
     # ==========================================================================
     def _verwerk_bestel_instructie(self, args, new_orders_workloads):
         """Verwerkt een 'bestel'-instructie op het huidige tijdstip."""
@@ -353,7 +306,7 @@ class App:
     # werknemer 1 tijdseenheid werken, 2) registreer wie klaar is en maak die
     # werknemer weer vrij (terug op de stack), 3) verdeel wachtende
     # bestellingen (queue) over vrije werknemers (stack), zolang er van beide
-    # zijn. Aanroepplek: _simuleer, na de instructies van dit tijdstip.
+    # zijn.
     # ==========================================================================
     def _verwerk_progressie(self):
         """
@@ -386,8 +339,7 @@ class App:
 
     # ==========================================================================
     # _registreer_afgewerkte_bestelling — bewaart een afgewerkte bestelling in
-    # bestelling_tabel. Aanroepplek: _verwerk_progressie, telkens een
-    # werknemer klaar is.
+    # bestelling_tabel.
     # ==========================================================================
     def _registreer_afgewerkte_bestelling(self, bestelling):
         """
@@ -410,10 +362,7 @@ class App:
     # _generate_log_row — bouwt ÉÉN <tr>-rij van de log op voor tijdstip `t`,
     # in exact dezelfde kolomvolgorde als de header in _bouw_html hieronder:
     # Tijdstip | Stack | (1 kolom per werknemer) | Nieuw | Queue | (1 kolom
-    # per ingrediënt). EXTRA KOLOM(MEN) TOEVOEGEN? Voeg hier, ná de
-    # stock-kolommen, een nieuw blok toe naar het patroon van het
-    # "Werknemers"-blok hieronder (traverseTable + nonlocal row), én een
-    # bijhorend blok in _bouw_html voor de kopnamen.
+    # per ingrediënt).
     # ==========================================================================
     def _generate_log_row(self, t, new_orders_workloads):
         row = f"<tr><td>{t}</td>"   # eerste kolom: het tijdstip zelf

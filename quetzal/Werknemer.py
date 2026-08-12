@@ -2,8 +2,7 @@
 # WERKNEMER.PY — hier vind je: het domeinobject voor een werknemer die
 # bestellingen afwerkt. Zoeksleutel (self.key) = id.
 #
-# Dit is ook het PATROON voor de werknemer-kolommen in de log (zie app.py::
-# _generate_log_row / _bouw_html, ze lopen over werknemer_tabel.traverseTable).
+# zelfde patroon voor werknemer-kolommen in html log
 # ============================================================================
 
 # ADT Werknemer

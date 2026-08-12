@@ -1,7 +1,6 @@
 # ============================================================================
 # MARSHMALLOW.PY — hier vind je: het Item-type "marshmallow" (een topping).
-# Zelfde patroon als Honing.py — zie dat bestand voor de uitgebreide uitleg
-# per regel als je dit kopieert voor een nieuw topping-type.
+# Zelfde patroon als Honing.py
 # ============================================================================
 
 # ADT Marshmallow

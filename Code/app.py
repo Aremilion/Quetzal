@@ -9,12 +9,12 @@ Noot: App.run() zal hoogstens één keer uitgevoerd worden. Voor elke invoer wor
 Noot: Na het aanmaken van een App object, mogen de interne datastructuren niet overschreven worden.
       Het moeten altijd dezelfde objecten zijn (zowel voor als na het uitvoeren van een script).
 """
-from gas.Code.BST import BSTTable
-from gas.Code.Bestelling import Bestelling
-from gas.Code.Gebruiker import Gebruiker
-from gas.Code.MyStack import MyStack
-from gas.Code.MyQueue import MyQueue
-from gas.Code.Chocoladeshot import Chocoladeshot
+from Code.BST import BSTTable
+from Code.Bestelling import Bestelling
+from Code.Gebruiker import Gebruiker
+from Code.MyStack import MyStack
+from Code.MyQueue import MyQueue
+from Code.Chocoladeshot import Chocoladeshot
 from gas.Code.Honing import Honing
 from gas.Code.Werknemer import Werknemer
 from gas.Code.Marshmallow import Marshmallow

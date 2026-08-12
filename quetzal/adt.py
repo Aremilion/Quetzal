@@ -1,26 +1,19 @@
-# ============================================================================
-# ADT.PY — hier vind je: DÉ plek om te wisselen van datastructuur-implementatie.
-#
-# Centrale plaats waar gekozen wordt welke concrete datastructuur-implementatie
-# (uit prototypes/<student>/...) de applicatie gebruikt.
-#
-# Moet je op het examen een datastructuur vervangen (bv. een AVL-boom
-# gebruiken voor de chocoladeshots)? Dan moet je normaal maar op EEN plaats
-# de import aanpassen:
-#   - voor de meeste tabellen (gebruikers, werknemers, prestaties,
-#     bestellingen): StandaardTabel hieronder.
-#   - voor de stock-tabellen (chocoladeshots + toppings): zie
-#     SHOT_TABEL_KLASSE / TOPPING_TABEL_KLASSE in quetzal/Stocks.py.
-# De rest van de code werkt via de tabel/stack/queue-contracten
-# (tableInsert, tableRetrieve, ..., push/pop, enqueue/dequeue, ...) en moet
-# dus niet aangepast worden zolang de nieuwe implementatie hetzelfde
-# contract volgt.
-#
-# WELKE STUDENT-MAP GEBRUIKT WORDT: momenteel overal "imran" (zie de 4
-# imports hieronder). Wil je een andere implementatie proberen (bv. om een
-# bug te vermijden of een andere geavanceerde boom te testen)? Verander het
-# mapnummer in de import, niet de rest van deze file.
-# ============================================================================
+"""
+============================================================================
+ADT.PY —> plek om te wisselen van datastructuur-implementatie
+Als structuur aanpassen (bv. een AVL-boom
+gebruiken voor de chocoladeshots)? Import enkel aanpassen:
+voor meeste tabellen (gebruikers, werknemers, prestaties,
+bestellingen): StandaardTabel hieronder.
+voor stock-tabellen (chocoladeshots + toppings): zie
+SHOT_TABEL_KLASSE / TOPPING_TABEL_KLASSE in quetzal/Stocks.py.
+rest van code werkt via tabel/stack/queue-contracten
+(tableInsert, tableRetrieve, ..., push/pop, enqueue/dequeue, ...) en moet
+dus niet aangepast worden zolang de nieuwe implementatie hetzelfde
+contract volgt.
+WELKE STUDENT-MAP GEBRUIKT WORDT: IMRAN --> "imran"
+==========================================================================
+"""
 
 from prototypes.imran.bst import BSTTable                          # standaard zoekboom -> table-contract (tableInsert/tableRetrieve/...)
 from prototypes.imran.two_three_four_tree import TwoThreeFourTreeTable  # geavanceerde boom, gebruikt voor de stock (zie StockTabel hieronder)

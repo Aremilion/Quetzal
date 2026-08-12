@@ -1,18 +1,6 @@
 # ============================================================================
 # STOCKS.PY — hier vind je: de klasse Stock, die alle voorraad beheert
 # (chocoladeshots én toppings, één tabel per ingrediëntnaam).
-#
-# Snelgids per methode (zoek de header hieronder):
-#   __init__       -> maakt de lege tabellen aan (op basis van constants.py)
-#   voeg_toe        -> item bijvoegen aan voorraad (bv. bij "shot"/"honing"/
-#                      "T stock ..." instructies in app.py)
-#   heeft_voorraad  -> check vóór een bestelling of een ingrediënt op voorraad is
-#   neem_eerste     -> haalt (en verwijdert) het oudste item van een soort
-#                      (gebruikt bij het effectief samenstellen van een bestelling)
-#   get_tabel       -> rauwe toegang tot één tabel (log-kolommen, tests)
-#
-# NIEUW INGREDIËNT TOEVOEGEN? Hier hoeft NIETS aangepast te worden — zie
-# constants.py en readme.md.
 # ============================================================================
 
 # ADT Stock
@@ -26,10 +14,6 @@ from quetzal.constants import CHOCOLADE_TYPES, TOPPING_TYPES  # single source of
 class Stock:
     # ------------------------------------------------------------------
     # Klasse-attributen: welke boom-implementatie per categorie.
-    # Vraagt de opdracht om enkel de chocoladeshots in een andere boom
-    # (bv. AVL) op te slaan? Pas dan ENKEL SHOT_TABEL_KLASSE aan, de rest
-    # van deze klasse (en van app.py) blijft ongewijzigd werken zolang de
-    # nieuwe implementatie hetzelfde tabel-contract volgt.
     # ------------------------------------------------------------------
     SHOT_TABEL_KLASSE = StockTabel     # boom-klasse voor wit/melk/bruin/zwart
     TOPPING_TABEL_KLASSE = StockTabel  # boom-klasse voor honing/marshmallow/chilipeper
@@ -55,10 +39,7 @@ class Stock:
         for naam in TOPPING_TYPES:                  # "honing", "marshmallow", "chilipeper"
             self._tabellen[naam] = self.TOPPING_TABEL_KLASSE()   # elk zijn eigen lege boom
 
-    # ------------------------------------------------------------------
-    # voeg_toe — item bijvoegen aan de juiste tabel op basis van item.soort.
-    # Aanroepplekken: App._maak_chocoladeshots / App._maak_topping in app.py.
-    # ------------------------------------------------------------------
+
     def voeg_toe(self, item):
         """
         Voeg één item toe aan de tabel die bij `item.soort` hoort.
@@ -81,12 +62,7 @@ class Stock:
             raise ValueError(f"Onbekend ingrediënt: {item.soort}")  # soort ontbreekt in constants.py -> programmeerfout, geen stille fallback
         self._tabellen[item.soort].tableInsert(item)                # item in de juiste boom steken, key = item.id (zie Item.key)
 
-    # ------------------------------------------------------------------
-    # heeft_voorraad — "is er nog minstens 1 stuk van dit ingrediënt?"
-    # Aanroepplek: App._verwerk_bestel_instructie in app.py (vóór een
-    # bestelling gemaakt wordt, exact zoals de opdracht "tekort aan
-    # ingrediënten" beschrijft).
-    # ------------------------------------------------------------------
+
     def heeft_voorraad(self, ingredient_naam):
         """
         Controleert of er minstens 1 object beschikbaar is van de gegeven soort.
@@ -96,11 +72,7 @@ class Stock:
         """
         return not self._tabellen[ingredient_naam].tableIsEmpty()  # leeg opzoeken is O(1)/O(log n) afhankelijk van tabel-implementatie
 
-    # ------------------------------------------------------------------
-    # neem_eerste — haalt het OUDSTE item (laagste id) van een soort uit de
-    # stock en geeft het terug. Aanroepplek: App._verwerk_bestel_instructie,
-    # één keer per ingrediënt in de bestelling.
-    # ------------------------------------------------------------------
+
     def neem_eerste(self, ingredient_naam):
         """
         Haalt het item met het laagste ID (oudste) uit de stock voor dit type.
@@ -127,11 +99,7 @@ class Stock:
             return target_item[0]
         return None
 
-    # ------------------------------------------------------------------
-    # get_tabel — rauwe toegang tot de tabel van één ingrediënt.
-    # Aanroepplekken: App._generate_log_row / App._bouw_html (stock-kolommen
-    # van de log) en App.get_honing_stock_tabel (nodig voor tests/test_project.py).
-    # ------------------------------------------------------------------
+
     def get_tabel(self, ingredient_naam):
         """
         Geeft de tabel terug die hoort bij een ingrediëntnaam.
