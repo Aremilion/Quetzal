@@ -21,7 +21,7 @@ The point of the course was the data structures. Every table, stack and queue in
 ```sh
 pip install -r requirements.txt
 python main.py              # list scenarios
-python main.py scenario1    # run one, writes scenario1.html
+python main.py scenario1    # run one, writes the HTML log next to the scenario
 python main.py all
 pytest
 ```
